@@ -1,0 +1,131 @@
+[
+  {
+    "id": "ext_001",
+    "category": "long_term",
+    "message": "Always give me concise answers with code examples from now on.",
+    "prior_state": [],
+    "expected_operations": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "scope": "long_term",
+        "operation": "set"
+      },
+      {
+        "field": "example_style",
+        "value": "code",
+        "scope": "long_term",
+        "operation": "set"
+      }
+    ]
+  },
+  {
+    "id": "ext_002",
+    "category": "temporary",
+    "message": "Just for this question, give me a detailed explanation.",
+    "prior_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 0.95,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_operations": [
+      {
+        "field": "answer_length",
+        "value": "detailed",
+        "scope": "temporary",
+        "operation": "override_once"
+      }
+    ]
+  },
+  {
+    "id": "ext_003",
+    "category": "conflict",
+    "message": "I am comfortable with Python now, so switch to advanced explanations instead of beginner ones.",
+    "prior_state": [
+      {
+        "field": "knowledge_level",
+        "value": "beginner",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-01T10:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_operations": [
+      {
+        "field": "knowledge_level",
+        "value": "advanced",
+        "scope": "long_term",
+        "operation": "set"
+      }
+    ]
+  },
+  {
+    "id": "ext_004",
+    "category": "goal_change",
+    "message": "Forget the sorting assignment; I now need to prepare for my database indexing viva.",
+    "prior_state": [
+      {
+        "field": "current_goal",
+        "value": "Complete sorting algorithms assignment",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-05T14:00:00Z",
+        "scope": "temporary",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_operations": [
+      {
+        "field": "current_goal",
+        "value": "Prepare for database indexing viva",
+        "scope": "temporary",
+        "operation": "set"
+      }
+    ]
+  },
+  {
+    "id": "ext_005",
+    "category": "none",
+    "message": "What is the time complexity of binary search?",
+    "prior_state": [],
+    "expected_operations": [
+      {
+        "field": null,
+        "value": null,
+        "scope": null,
+        "operation": "none"
+      }
+    ]
+  },
+  {
+    "id": "ext_006",
+    "category": "noisy",
+    "message": "hey lol sorry for the typos, super urgent tho!! exam in 15 mins so pls keep answers concise thx",
+    "prior_state": [],
+    "expected_operations": [
+      {
+        "field": "urgency",
+        "value": "high",
+        "scope": "temporary",
+        "operation": "set"
+      },
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "scope": "temporary",
+        "operation": "set"
+      }
+    ]
+  }
+]

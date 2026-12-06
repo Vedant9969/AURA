@@ -1,0 +1,96 @@
+{
+  "id": "tc_001",
+  "category": "tool_selection",
+  "split": "dev",
+  "history": [
+    {
+      "role": "user",
+      "content": "Please keep your answers concise and respond in English.",
+      "timestamp": "2026-12-06T10:00:00Z"
+    },
+    {
+      "role": "assistant",
+      "content": "Got it. I will keep answers concise and respond in English.",
+      "timestamp": "2026-12-06T10:00:05Z"
+    }
+  ],
+  "query": "Quickly, what is 15% of 2480?",
+  "initial_state": [
+    {
+      "field": "answer_length",
+      "value": "concise",
+      "confidence": 0.95,
+      "source": "explicit",
+      "timestamp": "2026-12-06T10:00:00Z",
+      "scope": "long_term",
+      "priority": 1,
+      "active": true
+    },
+    {
+      "field": "language",
+      "value": "English",
+      "confidence": 0.95,
+      "source": "explicit",
+      "timestamp": "2026-12-06T10:00:00Z",
+      "scope": "long_term",
+      "priority": 1,
+      "active": true
+    }
+  ],
+  "expected_state": [
+    {
+      "field": "answer_length",
+      "value": "concise",
+      "confidence": 0.95,
+      "source": "explicit",
+      "timestamp": "2026-12-06T10:00:00Z",
+      "scope": "long_term",
+      "priority": 1,
+      "active": true
+    },
+    {
+      "field": "language",
+      "value": "English",
+      "confidence": 0.95,
+      "source": "explicit",
+      "timestamp": "2026-12-06T10:00:00Z",
+      "scope": "long_term",
+      "priority": 1,
+      "active": true
+    },
+    {
+      "field": "urgency",
+      "value": "high",
+      "confidence": 0.85,
+      "source": "inferred",
+      "timestamp": "2026-12-06T10:01:00Z",
+      "scope": "temporary",
+      "priority": 2,
+      "active": true
+    }
+  ],
+  "expected_plan": "Use calculator to compute 15% of 2480 and reply concisely in English.",
+  "expected_tool": "calculator",
+  "checks": [
+    {
+      "type": "max_words",
+      "value": 30
+    },
+    {
+      "type": "min_words",
+      "value": 1
+    },
+    {
+      "type": "language",
+      "value": "English"
+    },
+    {
+      "type": "contains",
+      "value": "372"
+    },
+    {
+      "type": "not_contains",
+      "value": "sorry"
+    }
+  ]
+}

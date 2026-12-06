@@ -1,0 +1,5 @@
+ollama
+pydantic
+pydantic-settings
+pytest
+python-dotenv
