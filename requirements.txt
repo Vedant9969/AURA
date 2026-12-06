@@ -1,3 +1,4 @@
+fastapi>=0.115,<1.0
 langgraph>=1.2,<2.0
 ollama
 psycopg[binary]
@@ -5,3 +6,4 @@ pydantic
 pydantic-settings
 pytest
 python-dotenv
+uvicorn>=0.32,<1.0

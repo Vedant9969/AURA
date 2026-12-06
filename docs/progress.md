@@ -260,5 +260,34 @@ Run date: 2026-12-07
 - **Heldout check pass rate**: On `heldout`, `S5` (`87.2%` on `1.5b`, `84.6%` on `3b`) trailed `S4` on `3b` (`92.3%`) in raw surface check pass rate due to `S5` verbosity (`232.1` avg output tokens vs `S4`'s `110.5`) and small-model extraction/instruction adherence errors—showing the real cost/accuracy trade-off rather than uniform superiority.
 - **Token overhead**: `S5` uses ~9–11× more input tokens per turn than `S1`–`S4` due to the structured extraction pass (`~648`–`963` extraction input tokens).
 
+## C8 — FastAPI Backend
+
+Implemented a local-development FastAPI layer around the existing `AURASystem` core without modifying C0–C7 behavior, datasets, or prompts.
+
+### Implemented Endpoints & Modules
+- **Modules**: `backend/aura/api/schemas.py`, `backend/aura/api/errors.py`, `backend/aura/api/routes.py`, `backend/aura/api/app.py`, `backend/aura/api/__init__.py`, plus CORS/input-bound settings in `backend/aura/config.py` and FastAPI/Uvicorn pins in `requirements.txt`.
+- **Endpoints**:
+  - `GET /health` — Checks PostgreSQL and local Ollama HTTP `/api/tags` readiness (`200 ok` or `503 degraded`).
+  - `POST /chat` — Validates `ChatRequest` (`user_id`, `message`, bounded `history`, optional `model`), serializes shared `AURASystem.answer()` execution with `threading.Lock()` (`app.state.agent_lock`), and returns `ChatResponse` with `request_id`, tool status, planner decision, retrieved memory, token breakdown, and latency.
+  - `GET /state/{user_id}` — Returns effective user state (`ConflictResolver.get_effective_state`) and stored state items (`active_only` filter).
+  - `GET /state/{user_id}/history` — Returns chronological `state_history` mutation entries.
+  - `DELETE /state/{user_id}/{field}` — Revokes active state for `field` (optional `scope` query parameter) via `ConflictResolver.revoke_state`.
+- **Safety & Middleware**: `CORSMiddleware` configured via `CORS_ORIGINS`, `X-Request-ID` tracing middleware, and centralized exception handlers sanitizing PostgreSQL credentials without exposing stack traces.
+
+### Running Locally
+```powershell
+$env:PYTHONPATH = "backend"
+uvicorn aura.api.app:app --host 127.0.0.1 --port 8000
+```
+- Swagger / OpenAPI UI is served at `http://127.0.0.1:8000/docs`.
+
+### Verification Results & Limitations
+- `python -m pytest backend/tests/test_api.py -v -rs`: `10 passed, 1 warning in 20.76s` (unit, `aura_test` DB endpoint/CRUD, CORS, `agent_lock` concurrency serialization, and live Ollama `@pytest.mark.integration` test).
+- `python -m pytest backend/tests -m "not integration" -q -rs`: `111 passed, 6 deselected, 1 warning in 27.93s`.
+- `python -m pytest backend/tests -q -rs`: `117 passed, 1 warning in 61.24s`.
+- `python eval/validate_data.py`: `PASS: validated 65 record(s) with unique ids.`
+- `aura` development DB remained untouched (`aura_dev_rows=0`); `test_api.py` isolates test state by `user_id` against `aura_test`.
+- **Limitations**: Intended for local development only (no public authentication/rate limiting); `POST /chat` serializes `AURASystem.answer()` calls via `threading.Lock()` to keep shared `OllamaClient.last_response` tracking safe on a single local Ollama server.
+
 ## Notes
 
