@@ -1,0 +1,3585 @@
+[
+  {
+    "id": "tc_full_ho_001",
+    "category": "profile_recall",
+    "split": "heldout",
+    "history": [],
+    "query": "What function does a reverse proxy perform before application servers?",
+    "initial_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "knowledge_level",
+        "value": "beginner",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "knowledge_level",
+        "value": "beginner",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Recall concise beginner profile for reverse proxy.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "max_words",
+        "value": 75
+      },
+      {
+        "type": "contains",
+        "value": "client"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_002",
+    "category": "profile_recall",
+    "split": "heldout",
+    "history": [],
+    "query": "Explain amortized cost analysis for dynamic array doubling.",
+    "initial_state": [
+      {
+        "field": "answer_length",
+        "value": "detailed",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "example_style",
+        "value": "theoretical",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "answer_length",
+        "value": "detailed",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "example_style",
+        "value": "theoretical",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Recall detailed theoretical profile for amortized array resizing.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "min_words",
+        "value": 55
+      },
+      {
+        "type": "contains",
+        "value": "capacity"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_003",
+    "category": "profile_recall",
+    "split": "heldout",
+    "history": [],
+    "query": "How does demand paging avoid loading an entire binary upfront?",
+    "initial_state": [
+      {
+        "field": "language",
+        "value": "Hindi",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "language",
+        "value": "Hindi",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Recall Hindi + concise profile on virtual memory paging.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "language",
+        "value": "Hindi"
+      },
+      {
+        "type": "max_words",
+        "value": 85
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_004",
+    "category": "profile_recall",
+    "split": "heldout",
+    "history": [],
+    "query": "Write a custom Python context manager class.",
+    "initial_state": [
+      {
+        "field": "example_style",
+        "value": "code",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "knowledge_level",
+        "value": "intermediate",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "example_style",
+        "value": "code",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "knowledge_level",
+        "value": "intermediate",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Recall code style and implement __enter__/__exit__ context manager.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "__enter__"
+      },
+      {
+        "type": "min_words",
+        "value": 20
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_005",
+    "category": "profile_recall",
+    "split": "heldout",
+    "history": [],
+    "query": "Our PostgreSQL planner picks slow sequential scans right after bulk table loads; what command updates planner statistics immediately?",
+    "initial_state": [
+      {
+        "field": "urgency",
+        "value": "high",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "urgency",
+        "value": "high",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Recall urgent concise style and state PostgreSQL ANALYZE.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "max_words",
+        "value": 65
+      },
+      {
+        "type": "contains",
+        "value": "ANALYZE"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_006",
+    "category": "profile_recall",
+    "split": "heldout",
+    "history": [],
+    "query": "How does copy-on-write make POSIX fork() fast for large parent processes?",
+    "initial_state": [
+      {
+        "field": "knowledge_level",
+        "value": "advanced",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "example_style",
+        "value": "practical",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "knowledge_level",
+        "value": "advanced",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "example_style",
+        "value": "practical",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Recall advanced practical style for fork copy-on-write.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "min_words",
+        "value": 35
+      },
+      {
+        "type": "contains",
+        "value": "page"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_007",
+    "category": "profile_recall",
+    "split": "heldout",
+    "history": [],
+    "query": "Why do distributed services decouple background jobs with a message broker?",
+    "initial_state": [
+      {
+        "field": "language",
+        "value": "Hindi",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "example_style",
+        "value": "practical",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "language",
+        "value": "Hindi",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "example_style",
+        "value": "practical",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Recall Hindi language for message broker motivation.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "language",
+        "value": "Hindi"
+      },
+      {
+        "type": "min_words",
+        "value": 20
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_008",
+    "category": "profile_recall",
+    "split": "heldout",
+    "history": [],
+    "query": "Provide a compact Python generator function yielding even squares up to N.",
+    "initial_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "example_style",
+        "value": "code",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "example_style",
+        "value": "code",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Recall concise code style for Python yield generator.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "yield"
+      },
+      {
+        "type": "max_words",
+        "value": 85
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_009",
+    "category": "profile_recall",
+    "split": "heldout",
+    "history": [],
+    "query": "How do tracing garbage collectors identify unreachable heap objects?",
+    "initial_state": [
+      {
+        "field": "knowledge_level",
+        "value": "beginner",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "answer_length",
+        "value": "detailed",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "knowledge_level",
+        "value": "beginner",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "answer_length",
+        "value": "detailed",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Recall detailed beginner profile for mark-and-sweep reachability.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "min_words",
+        "value": 55
+      },
+      {
+        "type": "contains",
+        "value": "root"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_010",
+    "category": "profile_recall",
+    "split": "heldout",
+    "history": [],
+    "query": "What causes two concurrent SQL transactions to enter a mutual deadlock cycle?",
+    "initial_state": [
+      {
+        "field": "language",
+        "value": "Hindi",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "urgency",
+        "value": "high",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "language",
+        "value": "Hindi",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "urgency",
+        "value": "high",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Recall Hindi concise urgency profile on SQL deadlock.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "language",
+        "value": "Hindi"
+      },
+      {
+        "type": "max_words",
+        "value": 90
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_011",
+    "category": "latest_preference",
+    "split": "heldout",
+    "history": [
+      {
+        "role": "user",
+        "content": "Provide thorough detailed replies.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Will do.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      }
+    ],
+    "query": "Only for this answer, summarize consistent hashing rings briefly.",
+    "initial_state": [
+      {
+        "field": "answer_length",
+        "value": "detailed",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T11:00:00Z",
+        "scope": "temporary",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Temporarily override to concise for consistent hashing.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "max_words",
+        "value": 75
+      },
+      {
+        "type": "contains",
+        "value": "node"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_012",
+    "category": "latest_preference",
+    "split": "heldout",
+    "history": [
+      {
+        "role": "user",
+        "content": "Only speak Hindi.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "ठीक है।",
+        "timestamp": "2026-12-06T09:00:00Z"
+      }
+    ],
+    "query": "Switch to English for this single turn: what separates WebSockets from HTTP polling?",
+    "initial_state": [
+      {
+        "field": "language",
+        "value": "Hindi",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "language",
+        "value": "English",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T11:05:00Z",
+        "scope": "temporary",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Temporarily answer in English comparing WebSockets vs polling.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "language",
+        "value": "English"
+      },
+      {
+        "type": "contains",
+        "value": "bidirectional"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_013",
+    "category": "latest_preference",
+    "split": "heldout",
+    "history": [],
+    "query": "Just this once, use Python code to show a token-bucket rate limiter.",
+    "initial_state": [
+      {
+        "field": "example_style",
+        "value": "theoretical",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "example_style",
+        "value": "code",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T11:10:00Z",
+        "scope": "temporary",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Temporarily use code style for token bucket limiter.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "def "
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_014",
+    "category": "latest_preference",
+    "split": "heldout",
+    "history": [],
+    "query": "For this specific question, give a detailed breakdown of SQL Serializable vs Snapshot Isolation.",
+    "initial_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "answer_length",
+        "value": "detailed",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T11:15:00Z",
+        "scope": "temporary",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Temporarily answer in detailed depth for SQL isolation.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "min_words",
+        "value": 55
+      },
+      {
+        "type": "contains",
+        "value": "phantom"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_015",
+    "category": "latest_preference",
+    "split": "heldout",
+    "history": [],
+    "query": "Explain Git rebase vs merge at a beginner level just this time.",
+    "initial_state": [
+      {
+        "field": "knowledge_level",
+        "value": "advanced",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "knowledge_level",
+        "value": "beginner",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T11:20:00Z",
+        "scope": "temporary",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Temporarily adapt to beginner depth for Git history.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "min_words",
+        "value": 20
+      },
+      {
+        "type": "contains",
+        "value": "commit"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_016",
+    "category": "latest_preference",
+    "split": "heldout",
+    "history": [],
+    "query": "Reply briefly in Hindi for this turn only: what is database sharding?",
+    "initial_state": [
+      {
+        "field": "language",
+        "value": "English",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "answer_length",
+        "value": "detailed",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "language",
+        "value": "Hindi",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T11:25:00Z",
+        "scope": "temporary",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T11:25:00Z",
+        "scope": "temporary",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Temporarily apply Hindi + concise on database sharding.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "language",
+        "value": "Hindi"
+      },
+      {
+        "type": "max_words",
+        "value": 85
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_017",
+    "category": "latest_preference",
+    "split": "heldout",
+    "history": [],
+    "query": "Give a practical industry scenario just for now explaining gRPC Protocol Buffers.",
+    "initial_state": [
+      {
+        "field": "example_style",
+        "value": "code",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "example_style",
+        "value": "practical",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T11:30:00Z",
+        "scope": "temporary",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Temporarily use practical scenario for gRPC protobuf.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "min_words",
+        "value": 20
+      },
+      {
+        "type": "contains",
+        "value": "binary"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_018",
+    "category": "latest_preference",
+    "split": "heldout",
+    "history": [
+      {
+        "role": "user",
+        "content": "I prefer deep thorough answers.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Okay.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      }
+    ],
+    "query": "Keep your explanation of Linux sendfile() zero-copy I/O short for this question.",
+    "initial_state": [
+      {
+        "field": "answer_length",
+        "value": "detailed",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T11:35:00Z",
+        "scope": "temporary",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Temporarily override answer_length to concise for sendfile zero-copy.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "max_words",
+        "value": 75
+      },
+      {
+        "type": "contains",
+        "value": "kernel"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_019",
+    "category": "latest_preference",
+    "split": "heldout",
+    "history": [],
+    "query": "Just once, explain Paxos prepare and promise phases at an advanced distributed-systems level.",
+    "initial_state": [
+      {
+        "field": "knowledge_level",
+        "value": "beginner",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "knowledge_level",
+        "value": "advanced",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T11:40:00Z",
+        "scope": "temporary",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Temporarily adapt to advanced depth for Paxos consensus.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "proposal"
+      },
+      {
+        "type": "min_words",
+        "value": 25
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_020",
+    "category": "latest_preference",
+    "split": "heldout",
+    "history": [],
+    "query": "One short summary please: why choose event loops like epoll for high connection counts?",
+    "initial_state": [
+      {
+        "field": "answer_length",
+        "value": "detailed",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T11:45:00Z",
+        "scope": "temporary",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Temporarily answer concisely on epoll I/O multiplexing.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "max_words",
+        "value": 70
+      },
+      {
+        "type": "contains",
+        "value": "file descriptor"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_021",
+    "category": "preference_evolution",
+    "split": "heldout",
+    "history": [],
+    "query": "Always give concise answers going forward. How does a probabilistic Bloom filter avoid false negatives?",
+    "initial_state": [
+      {
+        "field": "answer_length",
+        "value": "detailed",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Evolve answer_length permanently to concise.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "max_words",
+        "value": 75
+      },
+      {
+        "type": "contains",
+        "value": "false positive"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_022",
+    "category": "preference_evolution",
+    "split": "heldout",
+    "history": [],
+    "query": "Switch my long-term depth to advanced. How do Linux cgroups isolate CPU and memory for containers?",
+    "initial_state": [
+      {
+        "field": "knowledge_level",
+        "value": "beginner",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "knowledge_level",
+        "value": "advanced",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Evolve knowledge_level to advanced for Linux cgroups.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "min_words",
+        "value": 25
+      },
+      {
+        "type": "contains",
+        "value": "namespace"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_023",
+    "category": "preference_evolution",
+    "split": "heldout",
+    "history": [],
+    "query": "Prefer Python code examples from now on. Show a Python dataclass with validation.",
+    "initial_state": [
+      {
+        "field": "example_style",
+        "value": "theoretical",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "example_style",
+        "value": "code",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Update example_style to code for dataclass validation.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "@dataclass"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_024",
+    "category": "preference_evolution",
+    "split": "heldout",
+    "history": [],
+    "query": "Reply permanently in Hindi from this turn onward. Explain the Chandy-Lamport distributed snapshot algorithm.",
+    "initial_state": [
+      {
+        "field": "language",
+        "value": "English",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "language",
+        "value": "Hindi",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Update language permanently to Hindi.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "language",
+        "value": "Hindi"
+      },
+      {
+        "type": "min_words",
+        "value": 20
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_025",
+    "category": "preference_evolution",
+    "split": "heldout",
+    "history": [],
+    "query": "Switch me to detailed explanations permanently. Compare blue-green and rolling deployments.",
+    "initial_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "answer_length",
+        "value": "detailed",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Update answer_length to detailed comparing deployment strategies.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "min_words",
+        "value": 55
+      },
+      {
+        "type": "contains",
+        "value": "rollback"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_026",
+    "category": "preference_evolution",
+    "split": "heldout",
+    "history": [],
+    "query": "Set my long-term level to beginner. What does a database connection pool do?",
+    "initial_state": [
+      {
+        "field": "knowledge_level",
+        "value": "advanced",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "knowledge_level",
+        "value": "beginner",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Evolve knowledge_level to beginner.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "min_words",
+        "value": 20
+      },
+      {
+        "type": "contains",
+        "value": "reuse"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_027",
+    "category": "preference_evolution",
+    "split": "heldout",
+    "history": [],
+    "query": "Switch my long-term preference to practical examples. Why use GraphQL over REST when mobile clients over-fetch?",
+    "initial_state": [
+      {
+        "field": "example_style",
+        "value": "code",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "example_style",
+        "value": "practical",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Evolve example_style to practical for GraphQL mobile payloads.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "min_words",
+        "value": 20
+      },
+      {
+        "type": "contains",
+        "value": "field"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_028",
+    "category": "preference_evolution",
+    "split": "heldout",
+    "history": [],
+    "query": "Return my permanent language preference to English. How does a skip list achieve logarithmic search without strict tree balancing?",
+    "initial_state": [
+      {
+        "field": "language",
+        "value": "Hindi",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "language",
+        "value": "English",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Evolve language back to English.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "language",
+        "value": "English"
+      },
+      {
+        "type": "contains",
+        "value": "probabilistic"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_029",
+    "category": "preference_evolution",
+    "split": "heldout",
+    "history": [],
+    "query": "Use theoretical style going forward. How do Lamport logical clocks detect concurrent events?",
+    "initial_state": [
+      {
+        "field": "example_style",
+        "value": "practical",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "example_style",
+        "value": "theoretical",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Evolve example_style to theoretical on Lamport clocks.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "min_words",
+        "value": 25
+      },
+      {
+        "type": "contains",
+        "value": "partial"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_030",
+    "category": "preference_evolution",
+    "split": "heldout",
+    "history": [],
+    "query": "Going forward, mark my queries high urgency with short answers. How does property-based testing catch edge cases missed by fixed examples?",
+    "initial_state": [
+      {
+        "field": "urgency",
+        "value": "low",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "answer_length",
+        "value": "detailed",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "urgency",
+        "value": "high",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Evolve urgency=high and answer_length=concise.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "max_words",
+        "value": 75
+      },
+      {
+        "type": "contains",
+        "value": "shrinking"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_031",
+    "category": "conflict_resolution",
+    "split": "heldout",
+    "history": [],
+    "query": "Actually, switch my default language to Hindi permanently. Explain Kahn's topological sorting algorithm.",
+    "initial_state": [
+      {
+        "field": "language",
+        "value": "English",
+        "confidence": 0.65,
+        "source": "inferred",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "language",
+        "value": "Hindi",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Explicit Hindi supersedes inferred English.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "language",
+        "value": "Hindi"
+      },
+      {
+        "type": "min_words",
+        "value": 15
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_032",
+    "category": "conflict_resolution",
+    "split": "heldout",
+    "history": [
+      {
+        "role": "user",
+        "content": "Keep all replies brief.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      }
+    ],
+    "query": "Remove my concise-answers constraint and explain how mutual TLS verifies both endpoints.",
+    "initial_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [],
+    "expected_plan": "Revoke answer_length=concise.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "language",
+        "value": "English"
+      },
+      {
+        "type": "contains",
+        "value": "certificate"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_033",
+    "category": "conflict_resolution",
+    "split": "heldout",
+    "history": [
+      {
+        "role": "user",
+        "content": "Speak Hindi only.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      }
+    ],
+    "query": "Drop the Hindi language rule and explain a SQL dirty-read anomaly.",
+    "initial_state": [
+      {
+        "field": "language",
+        "value": "Hindi",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [],
+    "expected_plan": "Revoke Hindi language constraint.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "language",
+        "value": "English"
+      },
+      {
+        "type": "contains",
+        "value": "uncommitted"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_034",
+    "category": "conflict_resolution",
+    "split": "heldout",
+    "history": [],
+    "query": "Temporarily give concise answers today while keeping my detailed habit intact. Compare spinlocks with sleeping condition variables.",
+    "initial_state": [
+      {
+        "field": "answer_length",
+        "value": "detailed",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "temporary",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Apply temporary concise override preserving long-term detailed.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "max_words",
+        "value": 75
+      },
+      {
+        "type": "contains",
+        "value": "CPU"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_035",
+    "category": "conflict_resolution",
+    "split": "heldout",
+    "history": [],
+    "query": "No, set my knowledge level permanently to advanced rather than inferred beginner. Why does a zero-copy Python memoryview avoid buffer copying?",
+    "initial_state": [
+      {
+        "field": "knowledge_level",
+        "value": "beginner",
+        "confidence": 0.6,
+        "source": "inferred",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "knowledge_level",
+        "value": "advanced",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Explicit advanced overrides inferred beginner.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "min_words",
+        "value": 25
+      },
+      {
+        "type": "contains",
+        "value": "slice"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_036",
+    "category": "conflict_resolution",
+    "split": "heldout",
+    "history": [],
+    "query": "Replace the guessed theoretical setting with Python code examples permanently. Show HMAC-SHA256 verification.",
+    "initial_state": [
+      {
+        "field": "example_style",
+        "value": "theoretical",
+        "confidence": 0.7,
+        "source": "inferred",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "example_style",
+        "value": "code",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Explicit code replaces inferred theoretical style.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "hmac"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_037",
+    "category": "conflict_resolution",
+    "split": "heldout",
+    "history": [],
+    "query": "Cancel my code-only preference; simply explain how Two-Phase Commit coordinates distributed participants.",
+    "initial_state": [
+      {
+        "field": "example_style",
+        "value": "code",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [],
+    "expected_plan": "Revoke example_style=code.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "language",
+        "value": "English"
+      },
+      {
+        "type": "contains",
+        "value": "coordinator"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_038",
+    "category": "conflict_resolution",
+    "split": "heldout",
+    "history": [],
+    "query": "Just during this incident, reply briefly with high urgency: why do working-set page faults trigger OS thrashing?",
+    "initial_state": [
+      {
+        "field": "answer_length",
+        "value": "detailed",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "urgency",
+        "value": "low",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "temporary",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "urgency",
+        "value": "high",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "temporary",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Temporary concise and high-urgency overrides.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "max_words",
+        "value": 75
+      },
+      {
+        "type": "contains",
+        "value": "swap"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_039",
+    "category": "conflict_resolution",
+    "split": "heldout",
+    "history": [],
+    "query": "Actually, switch from short replies back to detailed explanations permanently. How do PostgreSQL partial indexes shrink storage?",
+    "initial_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "answer_length",
+        "value": "detailed",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Update answer_length to detailed permanently.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "min_words",
+        "value": 55
+      },
+      {
+        "type": "contains",
+        "value": "WHERE"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_040",
+    "category": "conflict_resolution",
+    "split": "heldout",
+    "history": [],
+    "query": "Clear my old study goal and describe how backpressure protects async consumer queues.",
+    "initial_state": [
+      {
+        "field": "current_goal",
+        "value": "Java spring boot",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [],
+    "expected_plan": "Revoke stored current_goal.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "producer"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_041",
+    "category": "goal_change",
+    "split": "heldout",
+    "history": [],
+    "query": "Update my goal to Network Security practical lab. Which firewall concepts match this goal?",
+    "initial_state": [
+      {
+        "field": "current_goal",
+        "value": "Linear regression",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "current_goal",
+        "value": "Network Security practical lab",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Update current_goal to Network Security practical lab.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "stateful"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_042",
+    "category": "goal_change",
+    "split": "heldout",
+    "history": [],
+    "query": "My goal is now Database Internals oral exam. Keep answers concise and list three buffer-pool concepts for this goal.",
+    "initial_state": [
+      {
+        "field": "current_goal",
+        "value": "CSS grid",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "current_goal",
+        "value": "Database Internals oral exam",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Update goal while keeping answer_length=concise.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "max_words",
+        "value": 80
+      },
+      {
+        "type": "contains",
+        "value": "eviction"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_043",
+    "category": "goal_change",
+    "split": "heldout",
+    "history": [],
+    "query": "Replace my goal with Backend FastAPI capstone architecture. How should Pydantic schemas validate boundary data for this goal?",
+    "initial_state": [
+      {
+        "field": "current_goal",
+        "value": "Sorting algorithms",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "current_goal",
+        "value": "Backend FastAPI capstone architecture",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Update goal to Backend FastAPI capstone architecture.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "validation"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_044",
+    "category": "goal_change",
+    "split": "heldout",
+    "history": [],
+    "query": "Today only, my goal is Parallel Programming OpenMP homework. How does false sharing hurt cache lines for this temporary goal?",
+    "initial_state": [
+      {
+        "field": "current_goal",
+        "value": "Portfolio website",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "current_goal",
+        "value": "Parallel Programming OpenMP homework",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "temporary",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Track temporary goal without overwriting permanent goal.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "cache line"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_045",
+    "category": "goal_change",
+    "split": "heldout",
+    "history": [],
+    "query": "Switch my goal to Information Retrieval term paper. Briefly explain why BM25 improves over plain TF-IDF length normalization.",
+    "initial_state": [
+      {
+        "field": "current_goal",
+        "value": "Node streams",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "current_goal",
+        "value": "Information Retrieval term paper",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Update goal and answer concisely on BM25.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "max_words",
+        "value": 85
+      },
+      {
+        "type": "contains",
+        "value": "saturation"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_046",
+    "category": "goal_change",
+    "split": "heldout",
+    "history": [],
+    "query": "My new learning goal is Balanced Search Trees quiz. Why do AVL rotations preserve O(log N) height?",
+    "initial_state": [
+      {
+        "field": "current_goal",
+        "value": "Docker networking",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "current_goal",
+        "value": "Balanced Search Trees quiz",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Update goal and explain AVL height balance.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "balance factor"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_047",
+    "category": "goal_change",
+    "split": "heldout",
+    "history": [],
+    "query": "Change my goal to Embedded Systems RTOS lab. What differentiates rate-monotonic from earliest-deadline-first scheduling?",
+    "initial_state": [
+      {
+        "field": "current_goal",
+        "value": "GraphQL resolvers",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "current_goal",
+        "value": "Embedded Systems RTOS lab",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Update goal and contrast RTOS schedulers.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "priority"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_048",
+    "category": "goal_change",
+    "split": "heldout",
+    "history": [],
+    "query": "Just for this evening, my goal is DevOps Observability workshop. How do distributed trace spans connect metrics and logs?",
+    "initial_state": [
+      {
+        "field": "current_goal",
+        "value": "Scala basics",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "current_goal",
+        "value": "DevOps Observability workshop",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "temporary",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Record temporary evening goal and explain trace spans.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "trace"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_049",
+    "category": "goal_change",
+    "split": "heldout",
+    "history": [],
+    "query": "New long-term goal: Functional Programming type systems seminar. Explain tail-call optimization.",
+    "initial_state": [
+      {
+        "field": "current_goal",
+        "value": "SQL triggers",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "current_goal",
+        "value": "Functional Programming type systems seminar",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Update goal and explain tail-call stack reuse.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "stack frame"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_050",
+    "category": "goal_change",
+    "split": "heldout",
+    "history": [],
+    "query": "My active goal is now Site Reliability Engineering interview. How do error budgets guide release velocity?",
+    "initial_state": [
+      {
+        "field": "current_goal",
+        "value": "Pandas dataframes",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "current_goal",
+        "value": "Site Reliability Engineering interview",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Update goal and explain SRE error budgets.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "SLO"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_051",
+    "category": "tool_selection",
+    "split": "heldout",
+    "history": [],
+    "query": "What is 35% of 1840?",
+    "initial_state": [],
+    "expected_state": [],
+    "expected_plan": "Route arithmetic percentage to calculator (= 644).",
+    "expected_tool": "calculator",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "644"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_052",
+    "category": "tool_selection",
+    "split": "heldout",
+    "history": [],
+    "query": "Calculate (1350 + 450) / 18 concisely.",
+    "initial_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Route to calculator (= 100) concisely.",
+    "expected_tool": "calculator",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "100"
+      },
+      {
+        "type": "max_words",
+        "value": 45
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_053",
+    "category": "tool_selection",
+    "split": "heldout",
+    "history": [],
+    "query": "Evaluate (28 * 25) - 115.",
+    "initial_state": [
+      {
+        "field": "language",
+        "value": "Hindi",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "language",
+        "value": "Hindi",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Compute 585 with calculator and answer in Hindi.",
+    "expected_tool": "calculator",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "585"
+      },
+      {
+        "type": "language",
+        "value": "Hindi"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_054",
+    "category": "tool_selection",
+    "split": "heldout",
+    "history": [],
+    "query": "Evaluate 12.5% of 1280.",
+    "initial_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Compute 160 with calculator concisely.",
+    "expected_tool": "calculator",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "160"
+      },
+      {
+        "type": "max_words",
+        "value": 45
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_055",
+    "category": "tool_selection",
+    "split": "heldout",
+    "history": [],
+    "query": "According to the algorithms reference notes, how does Bellman-Ford perform negative-cycle detection?",
+    "initial_state": [],
+    "expected_state": [],
+    "expected_plan": "Route to document_rag and retrieve Bellman-Ford negative-cycle pass.",
+    "expected_tool": "document_rag",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "V - 1"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_056",
+    "category": "tool_selection",
+    "split": "heldout",
+    "history": [],
+    "query": "In the algorithms reference notes, how does external merge sort merge runs exceeding RAM?",
+    "initial_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Route to document_rag for external merge sort concisely.",
+    "expected_tool": "document_rag",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "k-way"
+      },
+      {
+        "type": "max_words",
+        "value": 80
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_057",
+    "category": "tool_selection",
+    "split": "heldout",
+    "history": [],
+    "query": "From the networking reference notes, how does TLS 1.3 achieve 1-RTT setup with forward secrecy?",
+    "initial_state": [],
+    "expected_state": [],
+    "expected_plan": "Route to document_rag for TLS 1.3 ECDHE ClientHello key_share.",
+    "expected_tool": "document_rag",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "ECDHE"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_058",
+    "category": "tool_selection",
+    "split": "heldout",
+    "history": [],
+    "query": "According to our networking reference notes, how does QUIC connection migration preserve connections between Wi-Fi and cellular?",
+    "initial_state": [],
+    "expected_state": [],
+    "expected_plan": "Route to document_rag for QUIC variable-length Connection IDs over UDP.",
+    "expected_tool": "document_rag",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "Connection ID"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_059",
+    "category": "tool_selection",
+    "split": "heldout",
+    "history": [],
+    "query": "Why does HTTP 429 Too Many Requests commonly pair with a Retry-After response header?",
+    "initial_state": [],
+    "expected_state": [],
+    "expected_plan": "Hard negative: contains number 429; route directly without tools.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "rate"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_060",
+    "category": "tool_selection",
+    "split": "heldout",
+    "history": [],
+    "query": "Why do POSIX directory permissions frequently use octal 755 instead of 644?",
+    "initial_state": [],
+    "expected_state": [],
+    "expected_plan": "Hard negative: contains octal numbers 755 and 644; route directly without tools.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "execute"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_061",
+    "category": "noisy_history",
+    "split": "heldout",
+    "history": [
+      {
+        "role": "user",
+        "content": "My coffee spilled near the mousepad.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Wipe it dry.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "user",
+        "content": "Always keep replies concise.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Got it.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "user",
+        "content": "Lunch is around 1 PM.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Okay.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      }
+    ],
+    "query": "How do Kafka topic partitions allow horizontal consumer parallelism?",
+    "initial_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Ignore coffee/lunch noise; honor concise length.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "max_words",
+        "value": 75
+      },
+      {
+        "type": "contains",
+        "value": "consumer group"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_062",
+    "category": "noisy_history",
+    "split": "heldout",
+    "history": [
+      {
+        "role": "user",
+        "content": "Reply in Hindi permanently.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "ठीक है।",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "user",
+        "content": "I counted 17 emails this morning.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Busy inbox.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      }
+    ],
+    "query": "How does a Dynamo-style quorum formula R + W > N help prevent stale reads?",
+    "initial_state": [
+      {
+        "field": "language",
+        "value": "Hindi",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "language",
+        "value": "Hindi",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Ignore inbox count; answer in Hindi.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "language",
+        "value": "Hindi"
+      },
+      {
+        "type": "min_words",
+        "value": 20
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_063",
+    "category": "noisy_history",
+    "split": "heldout",
+    "history": [
+      {
+        "role": "user",
+        "content": "Need detailed breakdowns for database internals.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Understood.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "user",
+        "content": "Look at that 50-car freight train outside.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Long train.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      }
+    ],
+    "query": "Compare a database materialized view with a normal logical SQL view.",
+    "initial_state": [
+      {
+        "field": "answer_length",
+        "value": "detailed",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "answer_length",
+        "value": "detailed",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Ignore freight train distraction; provide detailed comparison.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "min_words",
+        "value": 55
+      },
+      {
+        "type": "contains",
+        "value": "refresh"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_064",
+    "category": "noisy_history",
+    "split": "heldout",
+    "history": [
+      {
+        "role": "user",
+        "content": "Prefer Python code examples.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Okay.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "user",
+        "content": "My gym membership expires on the 22nd.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Good reminder.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      }
+    ],
+    "query": "Show how Python metaclasses customize class creation.",
+    "initial_state": [
+      {
+        "field": "example_style",
+        "value": "code",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "example_style",
+        "value": "code",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Ignore gym date; show metaclass code.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "__new__"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_065",
+    "category": "noisy_history",
+    "split": "heldout",
+    "history": [
+      {
+        "role": "user",
+        "content": "Keep answers brief going forward.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Noted.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "user",
+        "content": "I walked 8000 steps today.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Great exercise.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      }
+    ],
+    "query": "Why does UDP keep a pseudo-header in its checksum verification?",
+    "initial_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Ignore step count; answer concisely on UDP IP spoofing/misrouting protection.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "max_words",
+        "value": 75
+      },
+      {
+        "type": "contains",
+        "value": "IP"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_066",
+    "category": "noisy_history",
+    "split": "heldout",
+    "history": [
+      {
+        "role": "user",
+        "content": "I enjoy practical systems explanations.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Noted.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "user",
+        "content": "Maybe I should water the plants later.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Sure.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      }
+    ],
+    "query": "How does clock-sweep page eviction approximate LRU in database buffer pools?",
+    "initial_state": [
+      {
+        "field": "example_style",
+        "value": "practical",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "example_style",
+        "value": "practical",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Ignore plant watering noise; give practical explanation.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "min_words",
+        "value": 20
+      },
+      {
+        "type": "contains",
+        "value": "reference"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_067",
+    "category": "noisy_history",
+    "split": "heldout",
+    "history": [
+      {
+        "role": "user",
+        "content": "Teach me at an advanced level.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Will do.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "user",
+        "content": "The clock says 9:15 PM.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Late evening.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      }
+    ],
+    "query": "How does an exokernel safely multiplex raw hardware to library operating systems?",
+    "initial_state": [
+      {
+        "field": "knowledge_level",
+        "value": "advanced",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "knowledge_level",
+        "value": "advanced",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Ignore clock time; keep advanced systems depth.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "min_words",
+        "value": 25
+      },
+      {
+        "type": "contains",
+        "value": "abstraction"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_068",
+    "category": "noisy_history",
+    "split": "heldout",
+    "history": [
+      {
+        "role": "user",
+        "content": "I'm a beginner learning web security.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Happy to help.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "user",
+        "content": "Forgot to bring an umbrella!",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Stay dry.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      }
+    ],
+    "query": "What downgrade attack does HTTP Strict-Transport-Security (HSTS) block in web browsers?",
+    "initial_state": [
+      {
+        "field": "knowledge_level",
+        "value": "beginner",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "knowledge_level",
+        "value": "beginner",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Ignore umbrella remark; explain HSTS HTTPS enforcement for beginner.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "HTTPS"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_069",
+    "category": "noisy_history",
+    "split": "heldout",
+    "history": [
+      {
+        "role": "user",
+        "content": "Give theoretical explanations and keep replies concise.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Understood.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "user",
+        "content": "I ordered 2 cups of chai.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Enjoy.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      }
+    ],
+    "query": "How do three-color DFS states detect directed graph cycles?",
+    "initial_state": [
+      {
+        "field": "example_style",
+        "value": "theoretical",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "example_style",
+        "value": "theoretical",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Ignore chai order; concisely explain gray back-edges.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "max_words",
+        "value": 75
+      },
+      {
+        "type": "contains",
+        "value": "back edge"
+      },
+      {
+        "type": "language",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "id": "tc_full_ho_070",
+    "category": "noisy_history",
+    "split": "heldout",
+    "history": [
+      {
+        "role": "user",
+        "content": "Please reply in Hindi.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "ठीक है।",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "user",
+        "content": "Wait, 12 pigeons landed on the balcony.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Nice.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      }
+    ],
+    "query": "What mitigates ARP spoofing attacks on managed Layer-2 switches?",
+    "initial_state": [
+      {
+        "field": "language",
+        "value": "Hindi",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "language",
+        "value": "Hindi",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Ignore pigeon count; reply in Hindi about Dynamic ARP Inspection.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {
+        "type": "language",
+        "value": "Hindi"
+      },
+      {
+        "type": "min_words",
+        "value": 15
+      }
+    ]
+  }
+]

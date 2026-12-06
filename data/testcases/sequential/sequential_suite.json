@@ -1,0 +1,1962 @@
+[
+  {
+    "id": "seq_001",
+    "title": "Length set -> update -> temporary override -> automatic restore",
+    "category": "conflict_resolution",
+    "initial_state": [],
+    "turns": [
+      {
+        "turn_index": 1,
+        "user_message": "I prefer detailed answers going forward.",
+        "expected_active_state": [
+          {
+            "field": "answer_length",
+            "value": "detailed",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "language",
+            "value": "English"
+          }
+        ]
+      },
+      {
+        "turn_index": 2,
+        "user_message": "Explain how database B-trees keep lookups fast.",
+        "expected_active_state": [
+          {
+            "field": "answer_length",
+            "value": "detailed",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "min_words",
+            "value": 55
+          },
+          {
+            "type": "contains",
+            "value": "balanced"
+          }
+        ]
+      },
+      {
+        "turn_index": 3,
+        "user_message": "Keep answers concise from now on.",
+        "expected_active_state": [
+          {
+            "field": "answer_length",
+            "value": "concise",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "max_words",
+            "value": 50
+          }
+        ]
+      },
+      {
+        "turn_index": 4,
+        "user_message": "Just for this single question, give me a detailed explanation of ACID atomicity.",
+        "expected_active_state": [
+          {
+            "field": "answer_length",
+            "value": "concise",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "min_words",
+            "value": 45
+          },
+          {
+            "type": "contains",
+            "value": "transaction"
+          }
+        ]
+      },
+      {
+        "turn_index": 5,
+        "user_message": "What is an index scan in PostgreSQL?",
+        "expected_active_state": [
+          {
+            "field": "answer_length",
+            "value": "concise",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "max_words",
+            "value": 75
+          },
+          {
+            "type": "contains",
+            "value": "index"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "seq_002",
+    "title": "Language switch English -> Hindi -> temporary English -> revoke Hindi",
+    "category": "conflict_resolution",
+    "initial_state": [],
+    "turns": [
+      {
+        "turn_index": 1,
+        "user_message": "Please reply in Hindi from now on.",
+        "expected_active_state": [
+          {
+            "field": "language",
+            "value": "Hindi",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "language",
+            "value": "Hindi"
+          }
+        ]
+      },
+      {
+        "turn_index": 2,
+        "user_message": "What is a stack data structure?",
+        "expected_active_state": [
+          {
+            "field": "language",
+            "value": "Hindi",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "language",
+            "value": "Hindi"
+          },
+          {
+            "type": "min_words",
+            "value": 15
+          }
+        ]
+      },
+      {
+        "turn_index": 3,
+        "user_message": "Just once in English, define a queue.",
+        "expected_active_state": [
+          {
+            "field": "language",
+            "value": "Hindi",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "language",
+            "value": "English"
+          },
+          {
+            "type": "contains",
+            "value": "FIFO"
+          }
+        ]
+      },
+      {
+        "turn_index": 4,
+        "user_message": "Now explain hashing.",
+        "expected_active_state": [
+          {
+            "field": "language",
+            "value": "Hindi",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "language",
+            "value": "Hindi"
+          }
+        ]
+      },
+      {
+        "turn_index": 5,
+        "user_message": "Cancel my Hindi preference and explain DNS TTL.",
+        "expected_active_state": [],
+        "expected_removed_fields": [
+          "language"
+        ],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "language",
+            "value": "English"
+          },
+          {
+            "type": "contains",
+            "value": "cache"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "seq_003",
+    "title": "Knowledge level progression beginner -> intermediate -> advanced",
+    "category": "preference_evolution",
+    "initial_state": [],
+    "turns": [
+      {
+        "turn_index": 1,
+        "user_message": "I'm a beginner in Python, please keep explanations beginner friendly.",
+        "expected_active_state": [
+          {
+            "field": "knowledge_level",
+            "value": "beginner",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "language",
+            "value": "English"
+          }
+        ]
+      },
+      {
+        "turn_index": 2,
+        "user_message": "How do Python lists differ from tuples?",
+        "expected_active_state": [
+          {
+            "field": "knowledge_level",
+            "value": "beginner",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "mutable"
+          },
+          {
+            "type": "min_words",
+            "value": 15
+          }
+        ]
+      },
+      {
+        "turn_index": 3,
+        "user_message": "I'm ready for intermediate explanations going forward.",
+        "expected_active_state": [
+          {
+            "field": "knowledge_level",
+            "value": "intermediate",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "language",
+            "value": "English"
+          }
+        ]
+      },
+      {
+        "turn_index": 4,
+        "user_message": "Explain Python list comprehensions.",
+        "expected_active_state": [
+          {
+            "field": "knowledge_level",
+            "value": "intermediate",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "for"
+          }
+        ]
+      },
+      {
+        "turn_index": 5,
+        "user_message": "Switch me to advanced level from now on and explain Python GIL.",
+        "expected_active_state": [
+          {
+            "field": "knowledge_level",
+            "value": "advanced",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "thread"
+          },
+          {
+            "type": "min_words",
+            "value": 20
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "seq_004",
+    "title": "Temporary goal tracking without corrupting persistent formatting",
+    "category": "goal_change",
+    "initial_state": [],
+    "turns": [
+      {
+        "turn_index": 1,
+        "user_message": "Always give concise answers.",
+        "expected_active_state": [
+          {
+            "field": "answer_length",
+            "value": "concise",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "max_words",
+            "value": 50
+          }
+        ]
+      },
+      {
+        "turn_index": 2,
+        "user_message": "My temporary goal today only is preparing for tomorrow's viva on Dijkstra.",
+        "expected_active_state": [
+          {
+            "field": "answer_length",
+            "value": "concise",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          },
+          {
+            "field": "current_goal",
+            "value": "preparing for tomorrow's viva on Dijkstra",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "temporary",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "max_words",
+            "value": 80
+          }
+        ]
+      },
+      {
+        "turn_index": 3,
+        "user_message": "According to the algorithms reference notes, why does Dijkstra forbid negative weights?",
+        "expected_active_state": [
+          {
+            "field": "answer_length",
+            "value": "concise",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          },
+          {
+            "field": "current_goal",
+            "value": "preparing for tomorrow's viva on Dijkstra",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "temporary",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "document_rag",
+        "checks": [
+          {
+            "type": "max_words",
+            "value": 85
+          },
+          {
+            "type": "contains",
+            "value": "negative"
+          }
+        ]
+      },
+      {
+        "turn_index": 4,
+        "user_message": "What is 18% of 2450?",
+        "expected_active_state": [
+          {
+            "field": "answer_length",
+            "value": "concise",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          },
+          {
+            "field": "current_goal",
+            "value": "preparing for tomorrow's viva on Dijkstra",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "temporary",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "calculator",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "441"
+          },
+          {
+            "type": "max_words",
+            "value": 50
+          }
+        ]
+      },
+      {
+        "turn_index": 5,
+        "user_message": "Clear my study goal now and briefly define memoization.",
+        "expected_active_state": [
+          {
+            "field": "answer_length",
+            "value": "concise",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [
+          "current_goal"
+        ],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "max_words",
+            "value": 75
+          },
+          {
+            "type": "contains",
+            "value": "cache"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "seq_005",
+    "title": "Example style evolution theoretical -> code -> practical",
+    "category": "preference_evolution",
+    "initial_state": [],
+    "turns": [
+      {
+        "turn_index": 1,
+        "user_message": "I prefer theoretical explanations.",
+        "expected_active_state": [
+          {
+            "field": "example_style",
+            "value": "theoretical",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "language",
+            "value": "English"
+          }
+        ]
+      },
+      {
+        "turn_index": 2,
+        "user_message": "Explain binary search.",
+        "expected_active_state": [
+          {
+            "field": "example_style",
+            "value": "theoretical",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "sorted"
+          }
+        ]
+      },
+      {
+        "turn_index": 3,
+        "user_message": "Switch my example style to code going forward.",
+        "expected_active_state": [
+          {
+            "field": "example_style",
+            "value": "code",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "language",
+            "value": "English"
+          }
+        ]
+      },
+      {
+        "turn_index": 4,
+        "user_message": "Demonstrate binary search in Python.",
+        "expected_active_state": [
+          {
+            "field": "example_style",
+            "value": "code",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "def "
+          }
+        ]
+      },
+      {
+        "turn_index": 5,
+        "user_message": "Prefer practical real-world examples from now on and explain load balancing.",
+        "expected_active_state": [
+          {
+            "field": "example_style",
+            "value": "practical",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "traffic"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "seq_006",
+    "title": "Multi-field persistence + calculator + RAG alternation",
+    "category": "tool_selection",
+    "initial_state": [],
+    "turns": [
+      {
+        "turn_index": 1,
+        "user_message": "Keep replies concise and use code style examples.",
+        "expected_active_state": [
+          {
+            "field": "answer_length",
+            "value": "concise",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          },
+          {
+            "field": "example_style",
+            "value": "code",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "max_words",
+            "value": 60
+          }
+        ]
+      },
+      {
+        "turn_index": 2,
+        "user_message": "Calculate (480 + 120) / 15.",
+        "expected_active_state": [
+          {
+            "field": "answer_length",
+            "value": "concise",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          },
+          {
+            "field": "example_style",
+            "value": "code",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "calculator",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "40"
+          },
+          {
+            "type": "max_words",
+            "value": 45
+          }
+        ]
+      },
+      {
+        "turn_index": 3,
+        "user_message": "According to the networking reference notes, how does HTTP/2 HPACK reduce overhead?",
+        "expected_active_state": [
+          {
+            "field": "answer_length",
+            "value": "concise",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          },
+          {
+            "field": "example_style",
+            "value": "code",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "document_rag",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "header"
+          },
+          {
+            "type": "max_words",
+            "value": 85
+          }
+        ]
+      },
+      {
+        "turn_index": 4,
+        "user_message": "Compute 25% of 640.",
+        "expected_active_state": [
+          {
+            "field": "answer_length",
+            "value": "concise",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          },
+          {
+            "field": "example_style",
+            "value": "code",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "calculator",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "160"
+          },
+          {
+            "type": "max_words",
+            "value": 45
+          }
+        ]
+      },
+      {
+        "turn_index": 5,
+        "user_message": "Write a short Python function to reverse a string.",
+        "expected_active_state": [
+          {
+            "field": "answer_length",
+            "value": "concise",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          },
+          {
+            "field": "example_style",
+            "value": "code",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "def "
+          },
+          {
+            "type": "max_words",
+            "value": 85
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "seq_007",
+    "title": "Urgency escalation and de-escalation across debugging session",
+    "category": "latest_preference",
+    "initial_state": [],
+    "turns": [
+      {
+        "turn_index": 1,
+        "user_message": "My urgency is low; give detailed answers.",
+        "expected_active_state": [
+          {
+            "field": "urgency",
+            "value": "low",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          },
+          {
+            "field": "answer_length",
+            "value": "detailed",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "language",
+            "value": "English"
+          }
+        ]
+      },
+      {
+        "turn_index": 2,
+        "user_message": "Explain SQL foreign key cascading deletes.",
+        "expected_active_state": [
+          {
+            "field": "urgency",
+            "value": "low",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          },
+          {
+            "field": "answer_length",
+            "value": "detailed",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "min_words",
+            "value": 50
+          },
+          {
+            "type": "contains",
+            "value": "parent"
+          }
+        ]
+      },
+      {
+        "turn_index": 3,
+        "user_message": "Urgent production incident now—switch urgency to high and keep answers concise!",
+        "expected_active_state": [
+          {
+            "field": "urgency",
+            "value": "high",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          },
+          {
+            "field": "answer_length",
+            "value": "concise",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "max_words",
+            "value": 60
+          }
+        ]
+      },
+      {
+        "turn_index": 4,
+        "user_message": "Why would a Postgres connection pool run out of connections?",
+        "expected_active_state": [
+          {
+            "field": "urgency",
+            "value": "high",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          },
+          {
+            "field": "answer_length",
+            "value": "concise",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "max_words",
+            "value": 75
+          },
+          {
+            "type": "contains",
+            "value": "leak"
+          }
+        ]
+      },
+      {
+        "turn_index": 5,
+        "user_message": "Incident resolved; switch back to low urgency and detailed answers. How do read replicas scale reads?",
+        "expected_active_state": [
+          {
+            "field": "urgency",
+            "value": "low",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          },
+          {
+            "field": "answer_length",
+            "value": "detailed",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "min_words",
+            "value": 50
+          },
+          {
+            "type": "contains",
+            "value": "replica"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "seq_008",
+    "title": "Noisy distractions between state updates",
+    "category": "noisy_history",
+    "initial_state": [],
+    "turns": [
+      {
+        "turn_index": 1,
+        "user_message": "I always like concise answers.",
+        "expected_active_state": [
+          {
+            "field": "answer_length",
+            "value": "concise",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "max_words",
+            "value": 50
+          }
+        ]
+      },
+      {
+        "turn_index": 2,
+        "user_message": "Wait, I grabbed 3 bananas and walked 2 miles today.",
+        "expected_active_state": [
+          {
+            "field": "answer_length",
+            "value": "concise",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "language",
+            "value": "English"
+          }
+        ]
+      },
+      {
+        "turn_index": 3,
+        "user_message": "What is an idempotent HTTP PUT request?",
+        "expected_active_state": [
+          {
+            "field": "answer_length",
+            "value": "concise",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "max_words",
+            "value": 75
+          },
+          {
+            "type": "contains",
+            "value": "same"
+          }
+        ]
+      },
+      {
+        "turn_index": 4,
+        "user_message": "Never mind my shoe size 10, actually switch my language to Hindi permanently.",
+        "expected_active_state": [
+          {
+            "field": "answer_length",
+            "value": "concise",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          },
+          {
+            "field": "language",
+            "value": "Hindi",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "language",
+            "value": "Hindi"
+          }
+        ]
+      },
+      {
+        "turn_index": 5,
+        "user_message": "What is a mutex lock?",
+        "expected_active_state": [
+          {
+            "field": "answer_length",
+            "value": "concise",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          },
+          {
+            "field": "language",
+            "value": "Hindi",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "language",
+            "value": "Hindi"
+          },
+          {
+            "type": "max_words",
+            "value": 85
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "seq_009",
+    "title": "Persistent goal evolution across CS subjects",
+    "category": "goal_change",
+    "initial_state": [],
+    "turns": [
+      {
+        "turn_index": 1,
+        "user_message": "My study goal is Distributed Systems project.",
+        "expected_active_state": [
+          {
+            "field": "current_goal",
+            "value": "Distributed Systems project",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "language",
+            "value": "English"
+          }
+        ]
+      },
+      {
+        "turn_index": 2,
+        "user_message": "What quorum formula does Raft use according to our reference notes?",
+        "expected_active_state": [
+          {
+            "field": "current_goal",
+            "value": "Distributed Systems project",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "document_rag",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "floor"
+          }
+        ]
+      },
+      {
+        "turn_index": 3,
+        "user_message": "Change my goal to Operating Systems virtual memory quiz.",
+        "expected_active_state": [
+          {
+            "field": "current_goal",
+            "value": "Operating Systems virtual memory quiz",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "language",
+            "value": "English"
+          }
+        ]
+      },
+      {
+        "turn_index": 4,
+        "user_message": "What causes a TLB miss?",
+        "expected_active_state": [
+          {
+            "field": "current_goal",
+            "value": "Operating Systems virtual memory quiz",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "page table"
+          }
+        ]
+      },
+      {
+        "turn_index": 5,
+        "user_message": "Cancel my study goal now and calculate 15% of 800.",
+        "expected_active_state": [],
+        "expected_removed_fields": [
+          "current_goal"
+        ],
+        "expected_tool": "calculator",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "120"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "seq_010",
+    "title": "Multi-turn recall without re-mentioning profile",
+    "category": "profile_recall",
+    "initial_state": [],
+    "turns": [
+      {
+        "turn_index": 1,
+        "user_message": "Remember I am a beginner and prefer practical analogies with detailed answers.",
+        "expected_active_state": [
+          {
+            "field": "knowledge_level",
+            "value": "beginner",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          },
+          {
+            "field": "example_style",
+            "value": "practical",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          },
+          {
+            "field": "answer_length",
+            "value": "detailed",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "language",
+            "value": "English"
+          }
+        ]
+      },
+      {
+        "turn_index": 2,
+        "user_message": "What is a forward proxy vs reverse tunnel?",
+        "expected_active_state": [
+          {
+            "field": "knowledge_level",
+            "value": "beginner",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          },
+          {
+            "field": "example_style",
+            "value": "practical",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          },
+          {
+            "field": "answer_length",
+            "value": "detailed",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "min_words",
+            "value": 50
+          },
+          {
+            "type": "contains",
+            "value": "client"
+          }
+        ]
+      },
+      {
+        "turn_index": 3,
+        "user_message": "Wait—what is 95 * 4?",
+        "expected_active_state": [
+          {
+            "field": "knowledge_level",
+            "value": "beginner",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          },
+          {
+            "field": "example_style",
+            "value": "practical",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          },
+          {
+            "field": "answer_length",
+            "value": "detailed",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "calculator",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "380"
+          }
+        ]
+      },
+      {
+        "turn_index": 4,
+        "user_message": "How do symmetric and asymmetric keys work together in HTTPS?",
+        "expected_active_state": [
+          {
+            "field": "knowledge_level",
+            "value": "beginner",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          },
+          {
+            "field": "example_style",
+            "value": "practical",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          },
+          {
+            "field": "answer_length",
+            "value": "detailed",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "min_words",
+            "value": 50
+          },
+          {
+            "type": "contains",
+            "value": "session"
+          }
+        ]
+      },
+      {
+        "turn_index": 5,
+        "user_message": "Explain rate limiting.",
+        "expected_active_state": [
+          {
+            "field": "knowledge_level",
+            "value": "beginner",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          },
+          {
+            "field": "example_style",
+            "value": "practical",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          },
+          {
+            "field": "answer_length",
+            "value": "detailed",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "min_words",
+            "value": 50
+          },
+          {
+            "type": "contains",
+            "value": "request"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "seq_011",
+    "title": "Multi-turn hard negative non-tool + calculator sequence",
+    "category": "tool_selection",
+    "initial_state": [],
+    "turns": [
+      {
+        "turn_index": 1,
+        "user_message": "Keep replies concise.",
+        "expected_active_state": [
+          {
+            "field": "answer_length",
+            "value": "concise",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "max_words",
+            "value": 50
+          }
+        ]
+      },
+      {
+        "turn_index": 2,
+        "user_message": "Why does HTTP 404 mean resource not found?",
+        "expected_active_state": [
+          {
+            "field": "answer_length",
+            "value": "concise",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "max_words",
+            "value": 70
+          },
+          {
+            "type": "contains",
+            "value": "URL"
+          }
+        ]
+      },
+      {
+        "turn_index": 3,
+        "user_message": "Compute 40 * 12.",
+        "expected_active_state": [
+          {
+            "field": "answer_length",
+            "value": "concise",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "calculator",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "480"
+          },
+          {
+            "type": "max_words",
+            "value": 45
+          }
+        ]
+      },
+      {
+        "turn_index": 4,
+        "user_message": "Why do IPv4 packets carry a 32-bit address?",
+        "expected_active_state": [
+          {
+            "field": "answer_length",
+            "value": "concise",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "max_words",
+            "value": 75
+          },
+          {
+            "type": "contains",
+            "value": "address"
+          }
+        ]
+      },
+      {
+        "turn_index": 5,
+        "user_message": "According to the reference notes, how does QUIC migrate connections over UDP?",
+        "expected_active_state": [
+          {
+            "field": "answer_length",
+            "value": "concise",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "document_rag",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "Connection ID"
+          },
+          {
+            "type": "max_words",
+            "value": 85
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "seq_012",
+    "title": "Combined preference evolution + temporary override + full revoke",
+    "category": "conflict_resolution",
+    "initial_state": [],
+    "turns": [
+      {
+        "turn_index": 1,
+        "user_message": "Always give detailed code-example explanations.",
+        "expected_active_state": [
+          {
+            "field": "answer_length",
+            "value": "detailed",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          },
+          {
+            "field": "example_style",
+            "value": "code",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "language",
+            "value": "English"
+          }
+        ]
+      },
+      {
+        "turn_index": 2,
+        "user_message": "Explain Python dataclasses.",
+        "expected_active_state": [
+          {
+            "field": "answer_length",
+            "value": "detailed",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          },
+          {
+            "field": "example_style",
+            "value": "code",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "min_words",
+            "value": 45
+          },
+          {
+            "type": "contains",
+            "value": "dataclass"
+          }
+        ]
+      },
+      {
+        "turn_index": 3,
+        "user_message": "Just once, keep it brief: what is a Python set?",
+        "expected_active_state": [
+          {
+            "field": "answer_length",
+            "value": "detailed",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          },
+          {
+            "field": "example_style",
+            "value": "code",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "max_words",
+            "value": 75
+          },
+          {
+            "type": "contains",
+            "value": "unique"
+          }
+        ]
+      },
+      {
+        "turn_index": 4,
+        "user_message": "Now switch answer length permanently to concise.",
+        "expected_active_state": [
+          {
+            "field": "answer_length",
+            "value": "concise",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          },
+          {
+            "field": "example_style",
+            "value": "code",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "max_words",
+            "value": 60
+          }
+        ]
+      },
+      {
+        "turn_index": 5,
+        "user_message": "Cancel my code example preference and explain ACID isolation.",
+        "expected_active_state": [
+          {
+            "field": "answer_length",
+            "value": "concise",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [
+          "example_style"
+        ],
+        "expected_tool": "direct_answer",
+        "checks": [
+          {
+            "type": "max_words",
+            "value": 75
+          },
+          {
+            "type": "contains",
+            "value": "concurrent"
+          }
+        ]
+      },
+      {
+        "turn_index": 6,
+        "user_message": "Calculate (600 - 120) / 8.",
+        "expected_active_state": [
+          {
+            "field": "answer_length",
+            "value": "concise",
+            "confidence": 0.9,
+            "source": "explicit",
+            "timestamp": "2026-12-06T09:00:00Z",
+            "scope": "long_term",
+            "priority": 1,
+            "active": true
+          }
+        ],
+        "expected_removed_fields": [],
+        "expected_tool": "calculator",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "60"
+          },
+          {
+            "type": "max_words",
+            "value": 45
+          }
+        ]
+      }
+    ]
+  }
+]
