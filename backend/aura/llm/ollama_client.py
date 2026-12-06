@@ -34,7 +34,7 @@ class OllamaClient:
     """Use configured models and shared generation options for every chat request."""
 
     def __init__(self, client: Any | None = None) -> None:
-        self._client = client or ollama.Client(host=settings.ollama_host)
+        self._client = client or ollama.Client(host=settings.ollama_host, timeout=60.0)
         self.last_response: ChatResult | None = None
 
     def chat(

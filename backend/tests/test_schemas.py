@@ -336,4 +336,12 @@ def test_repo_data_files_validate_cleanly() -> None:
         "none": 5,
         "noisy": 4,
     }
-    assert counts["TestCase"] == {"tool_selection": 1}
+    assert counts["TestCase"] == {
+        "conflict_resolution": 4,
+        "goal_change": 4,
+        "latest_preference": 4,
+        "noisy_history": 4,
+        "preference_evolution": 4,
+        "profile_recall": 4,
+        "tool_selection": 5,
+    }

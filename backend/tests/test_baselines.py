@@ -12,6 +12,7 @@ from unittest.mock import Mock
 
 import pytest
 
+from aura.agent.planner import DeterministicPlanner
 from aura.baselines import (
     S1NoMemorySystem,
     S2ChatHistorySystem,
@@ -26,6 +27,7 @@ from aura.db import Database, StateRepository, resolve_database_url
 from aura.llm.ollama_client import OllamaClient, OllamaClientError
 from aura.schemas import CheckType, ResponseCheck, Scope, StateField, StateItem, StateSource, ToolName
 from aura.services import StateManager
+from aura.tools import DocumentRAGTool
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 EVAL_DIR = PROJECT_ROOT / "eval"
@@ -33,10 +35,11 @@ if str(EVAL_DIR) not in sys.path:
     sys.path.insert(0, str(EVAL_DIR))
 
 from eval_baselines import (  # noqa: E402
+    aggregate_by_category,
+    compute_dataset_sha256,
     evaluate_baselines,
     evaluate_check,
     load_testcases,
-    main as eval_baselines_main,
     score_memory_relevance,
 )
 
@@ -244,7 +247,8 @@ def test_s5_full_aura_tracks_separate_tokens_and_uses_aura_test_only(pg_test_db:
 
 
 def test_isolation_across_s1_to_s5_on_same_testcase(pg_test_db: Database) -> None:
-    cases = load_testcases(PROJECT_ROOT / "data" / "testcases", split="dev")
+    dev_cases = load_testcases(PROJECT_ROOT / "data" / "testcases", split="dev")
+    cases = [c for c in dev_cases if c.id == "tc_001"]
     assert len(cases) == 1
     ext_json = json.dumps(
         {
@@ -265,6 +269,7 @@ def test_isolation_across_s1_to_s5_on_same_testcase(pg_test_db: Database) -> Non
         ]
     )
 
+    case_rows: list[dict[str, object]] = []
     rows = evaluate_baselines(
         cases=cases,
         models=[settings.dev_model],
@@ -273,9 +278,15 @@ def test_isolation_across_s1_to_s5_on_same_testcase(pg_test_db: Database) -> Non
         test_db=pg_test_db,
         warmup=True,
         run_timestamp="2026-12-06T23:55:00Z",
+        case_rows_out=case_rows,
     )
 
     assert len(rows) == 5
+    assert len(case_rows) == 5
+    by_cat = aggregate_by_category(case_rows)
+    assert len(by_cat) == 5
+    assert by_cat[0]["category"] == "tool_selection"
+    assert by_cat[0]["dataset_sha256"] == compute_dataset_sha256(cases)
     by_sys = {row["system"]: row for row in rows}
     assert by_sys["S1"]["avg_input_tokens"] == 30.0
     assert by_sys["S1"]["avg_output_tokens"] == 3.0
@@ -321,12 +332,34 @@ def test_checks_and_missing_heldout_exit_nonzero() -> None:
     with pytest.raises(ValueError):
         create_baseline_system("S9")
 
-    assert eval_baselines_main(["--split", "heldout"]) == 1
+
+def test_pilot_datasets_isolated_and_docs_do_not_hijack_direct_answers() -> None:
+    dev_cases = load_testcases(PROJECT_ROOT / "data" / "testcases", split="dev")
+    heldout_cases = load_testcases(PROJECT_ROOT / "data" / "testcases", split="heldout")
+    assert len(dev_cases) == 15
+    assert len(heldout_cases) == 14
+    assert {c.id for c in dev_cases}.isdisjoint({c.id for c in heldout_cases})
+    assert {c.query.strip().lower() for c in dev_cases}.isdisjoint(
+        {c.query.strip().lower() for c in heldout_cases}
+    )
+
+    planner = DeterministicPlanner(rag_tool=DocumentRAGTool())
+    for case in [*dev_cases, *heldout_cases]:
+        decision = planner.plan(case.query, [])
+        assert decision.selected_tool == case.expected_tool, f"Mismatch on {case.id}"
+
+    # Verify unrelated direct-answer queries are NOT routed to document_rag despite populated data/docs/
+    for query in (
+        "Explain Python list comprehensions.",
+        "What is the time complexity of binary search?",
+        "How does TCP handshake work?",
+    ):
+        assert planner.plan(query, []).selected_tool == ToolName.direct_answer
 
 
 def test_score_memory_relevance_rejects_generic_word_false_positives() -> None:
-    cases = load_testcases(PROJECT_ROOT / "data" / "testcases", split="dev")
-    case = cases[0]  # expected_state has answer_length=concise, language=English, urgency=high
+    dev_cases = load_testcases(PROJECT_ROOT / "data" / "testcases", split="dev")
+    case = next(c for c in dev_cases if c.id == "tc_001")
     s3_sys = create_baseline_system(
         SystemId.S3,
         ollama_client=_mock_ollama([("372", 10, 2), ("372", 10, 2)])[0],
@@ -350,7 +383,8 @@ def test_score_memory_relevance_rejects_generic_word_false_positives() -> None:
 
 @pytest.mark.integration
 def test_baselines_s1_to_s5_real_ollama_and_postgres(pg_test_db: Database) -> None:
-    cases = load_testcases(PROJECT_ROOT / "data" / "testcases", split="dev")
+    dev_cases = load_testcases(PROJECT_ROOT / "data" / "testcases", split="dev")
+    cases = [c for c in dev_cases if c.id == "tc_001"]
     client = OllamaClient()
     try:
         rows = evaluate_baselines(

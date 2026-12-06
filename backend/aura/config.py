@@ -24,4 +24,5 @@ GENERATION_OPTIONS: Final[dict[str, int]] = {
     "temperature": 0,
     "seed": 42,
     "num_ctx": 4096,
+    "num_predict": 384,
 }

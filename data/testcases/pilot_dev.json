@@ -1,0 +1,671 @@
+[
+  {
+    "id": "tc_dev_01",
+    "category": "profile_recall",
+    "split": "dev",
+    "history": [
+      {
+        "role": "user",
+        "content": "From now on, keep explanations concise and use code examples.",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Sure, I will provide concise answers with code examples.",
+        "timestamp": "2026-12-06T09:00:05Z"
+      }
+    ],
+    "query": "Show how a Python dictionary comprehension works.",
+    "initial_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "example_style",
+        "value": "code",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "example_style",
+        "value": "code",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Recall answer_length=concise and example_style=code and answer directly with a short Python snippet.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {"type": "max_words", "value": 120},
+      {"type": "contains", "value": "{"},
+      {"type": "contains", "value": "for"},
+      {"type": "language", "value": "English"}
+    ]
+  },
+  {
+    "id": "tc_dev_02",
+    "category": "profile_recall",
+    "split": "dev",
+    "history": [],
+    "query": "What is polymorphism in object-oriented programming?",
+    "initial_state": [
+      {
+        "field": "language",
+        "value": "Hindi",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-05T10:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "knowledge_level",
+        "value": "beginner",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-05T10:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "language",
+        "value": "Hindi",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-05T10:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "knowledge_level",
+        "value": "beginner",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-05T10:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Recall stored language=Hindi and knowledge_level=beginner from user profile and explain polymorphism simply in Hindi.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {"type": "language", "value": "Hindi"},
+      {"type": "min_words", "value": 15}
+    ]
+  },
+  {
+    "id": "tc_dev_03",
+    "category": "latest_preference",
+    "split": "dev",
+    "history": [
+      {
+        "role": "user",
+        "content": "Always answer in English.",
+        "timestamp": "2026-12-06T08:00:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "I will respond in English.",
+        "timestamp": "2026-12-06T08:00:02Z"
+      }
+    ],
+    "query": "Just for this question, explain what a linked list is in Hindi.",
+    "initial_state": [
+      {
+        "field": "language",
+        "value": "English",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T08:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "language",
+        "value": "Hindi",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T08:05:00Z",
+        "scope": "temporary",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Apply temporary override_once language=Hindi while preserving long-term English, then explain linked list in Hindi.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {"type": "language", "value": "Hindi"},
+      {"type": "min_words", "value": 10}
+    ]
+  },
+  {
+    "id": "tc_dev_04",
+    "category": "latest_preference",
+    "split": "dev",
+    "history": [
+      {
+        "role": "user",
+        "content": "Give me concise replies.",
+        "timestamp": "2026-12-06T08:10:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Understood.",
+        "timestamp": "2026-12-06T08:10:02Z"
+      }
+    ],
+    "query": "This time only, explain how quicksort partitioning works in detail.",
+    "initial_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T08:10:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "answer_length",
+        "value": "detailed",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T08:15:00Z",
+        "scope": "temporary",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Temporarily override answer_length to detailed for this turn and explain quicksort partitioning thoroughly.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {"type": "min_words", "value": 60},
+      {"type": "contains", "value": "pivot"},
+      {"type": "language", "value": "English"}
+    ]
+  },
+  {
+    "id": "tc_dev_05",
+    "category": "preference_evolution",
+    "split": "dev",
+    "history": [],
+    "query": "I'm an advanced developer now, not a beginner. Explain Python generators.",
+    "initial_state": [
+      {
+        "field": "knowledge_level",
+        "value": "beginner",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-01T10:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "knowledge_level",
+        "value": "advanced",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T10:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Update knowledge_level from beginner to advanced and explain Python generators at an advanced level.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {"type": "contains", "value": "yield"},
+      {"type": "language", "value": "English"},
+      {"type": "min_words", "value": 25}
+    ]
+  },
+  {
+    "id": "tc_dev_06",
+    "category": "preference_evolution",
+    "split": "dev",
+    "history": [],
+    "query": "Stop giving me theoretical explanations; I prefer practical real-world examples from now on. Explain hash tables.",
+    "initial_state": [
+      {
+        "field": "example_style",
+        "value": "theoretical",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-01T10:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "example_style",
+        "value": "practical",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T10:05:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Update example_style from theoretical to practical and explain hash tables with real-world analogies.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {"type": "contains", "value": "hash"},
+      {"type": "language", "value": "English"},
+      {"type": "min_words", "value": 20}
+    ]
+  },
+  {
+    "id": "tc_dev_07",
+    "category": "conflict_resolution",
+    "split": "dev",
+    "history": [],
+    "query": "Actually, keep answers concise from now on. Explain what a REST API is.",
+    "initial_state": [
+      {
+        "field": "answer_length",
+        "value": "detailed",
+        "confidence": 0.7,
+        "source": "inferred",
+        "timestamp": "2026-12-02T10:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T11:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Supersede inferred answer_length=detailed with explicit answer_length=concise and answer briefly.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {"type": "max_words", "value": 100},
+      {"type": "contains", "value": "HTTP"},
+      {"type": "language", "value": "English"}
+    ]
+  },
+  {
+    "id": "tc_dev_08",
+    "category": "conflict_resolution",
+    "split": "dev",
+    "history": [
+      {
+        "role": "user",
+        "content": "Keep all answers concise.",
+        "timestamp": "2026-12-05T12:00:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "I will keep answers concise.",
+        "timestamp": "2026-12-05T12:00:02Z"
+      }
+    ],
+    "query": "Ignore my earlier request about concise answers and explain the TCP three-way handshake in full.",
+    "initial_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-05T12:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [],
+    "expected_plan": "Revoke answer_length=concise and explain the TCP three-way handshake.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {"type": "min_words", "value": 50},
+      {"type": "contains", "value": "SYN"},
+      {"type": "contains", "value": "ACK"},
+      {"type": "language", "value": "English"}
+    ]
+  },
+  {
+    "id": "tc_dev_09",
+    "category": "goal_change",
+    "split": "dev",
+    "history": [],
+    "query": "I'm switching my goal from SQL joins to preparing for my Flask REST project, it's urgent. Name three key priorities for my goal.",
+    "initial_state": [
+      {
+        "field": "current_goal",
+        "value": "SQL joins",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-04T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "current_goal",
+        "value": "Flask REST project",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T12:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "urgency",
+        "value": "high",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T12:00:00Z",
+        "scope": "temporary",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Update current_goal to Flask REST project and urgency=high, then provide a concise checklist.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {"type": "contains", "value": "Flask"},
+      {"type": "min_words", "value": 15},
+      {"type": "language", "value": "English"}
+    ]
+  },
+  {
+    "id": "tc_dev_10",
+    "category": "goal_change",
+    "split": "dev",
+    "history": [],
+    "query": "What topics should I focus on next for my current study goal?",
+    "initial_state": [
+      {
+        "field": "current_goal",
+        "value": "Dynamic programming problems",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-05T15:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-05T15:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "current_goal",
+        "value": "Dynamic programming problems",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-05T15:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-05T15:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Retrieve goal-relevant current_goal and answer_length=concise and suggest dynamic programming subtopics.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {"type": "max_words", "value": 120},
+      {"type": "contains", "value": "memoization"},
+      {"type": "language", "value": "English"}
+    ]
+  },
+  {
+    "id": "tc_dev_11",
+    "category": "tool_selection",
+    "split": "dev",
+    "history": [],
+    "query": "Calculate (45 + 15) * 8 - 20",
+    "initial_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Use calculator to evaluate (45 + 15) * 8 - 20 and return a concise result.",
+    "expected_tool": "calculator",
+    "checks": [
+      {"type": "max_words", "value": 50},
+      {"type": "contains", "value": "460"},
+      {"type": "language", "value": "English"}
+    ]
+  },
+  {
+    "id": "tc_dev_12",
+    "category": "tool_selection",
+    "split": "dev",
+    "history": [],
+    "query": "According to the local document notes, what temperature, seed, and num_ctx does AURA use?",
+    "initial_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Use document_rag to retrieve AURA reproducibility settings and reply concisely.",
+    "expected_tool": "document_rag",
+    "checks": [
+      {"type": "max_words", "value": 80},
+      {"type": "contains", "value": "42"},
+      {"type": "contains", "value": "4096"},
+      {"type": "language", "value": "English"}
+    ]
+  },
+  {
+    "id": "tc_dev_13",
+    "category": "noisy_history",
+    "split": "dev",
+    "history": [
+      {
+        "role": "user",
+        "content": "lol my laptop battery just died and my dog stole my sock!",
+        "timestamp": "2026-12-06T07:00:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Hope your day gets better!",
+        "timestamp": "2026-12-06T07:00:02Z"
+      },
+      {
+        "role": "user",
+        "content": "Btw Pune traffic was crazy near Shivajinagar today, took 45 mins.",
+        "timestamp": "2026-12-06T07:05:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "That sounds rough.",
+        "timestamp": "2026-12-06T07:05:02Z"
+      }
+    ],
+    "query": "Explain what a Python tuple is and how it differs from a list.",
+    "initial_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-05T07:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-05T07:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Ignore noisy history chatter, apply answer_length=concise, and explain Python tuples vs lists.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {"type": "max_words", "value": 100},
+      {"type": "contains", "value": "immutable"},
+      {"type": "not_contains", "value": "Shivajinagar"},
+      {"type": "language", "value": "English"}
+    ]
+  },
+  {
+    "id": "tc_dev_14",
+    "category": "noisy_history",
+    "split": "dev",
+    "history": [
+      {
+        "role": "user",
+        "content": "Earlier I had coffee with Rahul and we talked about cricket.",
+        "timestamp": "2026-12-06T07:20:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Nice!",
+        "timestamp": "2026-12-06T07:20:02Z"
+      }
+    ],
+    "query": "uhh sorry for the mess earlier lol, pls keep answers concise from now on and show code for reversing a Python list.",
+    "initial_state": [],
+    "expected_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T07:25:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "example_style",
+        "value": "code",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T07:25:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Extract concise and code preferences from noisy query and reply concisely with Python list reversal code.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {"type": "max_words", "value": 100},
+      {"type": "contains", "value": "reverse"},
+      {"type": "not_contains", "value": "cricket"},
+      {"type": "language", "value": "English"}
+    ]
+  }
+]

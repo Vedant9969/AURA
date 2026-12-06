@@ -1,0 +1,665 @@
+[
+  {
+    "id": "tc_ho_01",
+    "category": "profile_recall",
+    "split": "heldout",
+    "history": [
+      {
+        "role": "user",
+        "content": "I prefer detailed answers with theoretical explanations.",
+        "timestamp": "2026-12-05T09:00:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Got it, I will provide detailed theoretical explanations.",
+        "timestamp": "2026-12-05T09:00:02Z"
+      }
+    ],
+    "query": "What is asymptotic Big-O notation?",
+    "initial_state": [
+      {
+        "field": "answer_length",
+        "value": "detailed",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-05T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "example_style",
+        "value": "theoretical",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-05T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "answer_length",
+        "value": "detailed",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-05T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "example_style",
+        "value": "theoretical",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-05T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Recall answer_length=detailed and example_style=theoretical and explain Big-O notation thoroughly.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {"type": "min_words", "value": 50},
+      {"type": "contains", "value": "upper bound"},
+      {"type": "language", "value": "English"}
+    ]
+  },
+  {
+    "id": "tc_ho_02",
+    "category": "profile_recall",
+    "split": "heldout",
+    "history": [],
+    "query": "Explain how an HTTP GET request works.",
+    "initial_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-04T11:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "knowledge_level",
+        "value": "beginner",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-04T11:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "language",
+        "value": "English",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-04T11:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-04T11:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "knowledge_level",
+        "value": "beginner",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-04T11:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "language",
+        "value": "English",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-04T11:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Recall stored beginner, concise, English preferences and explain HTTP GET simply.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {"type": "max_words", "value": 110},
+      {"type": "contains", "value": "server"},
+      {"type": "language", "value": "English"}
+    ]
+  },
+  {
+    "id": "tc_ho_03",
+    "category": "latest_preference",
+    "split": "heldout",
+    "history": [
+      {
+        "role": "user",
+        "content": "Give me detailed answers by default.",
+        "timestamp": "2026-12-06T08:00:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Okay, I will provide detailed answers.",
+        "timestamp": "2026-12-06T08:00:02Z"
+      }
+    ],
+    "query": "Just for this one, give me a brief summary of what DNS does.",
+    "initial_state": [
+      {
+        "field": "answer_length",
+        "value": "detailed",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T08:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T08:05:00Z",
+        "scope": "temporary",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Temporarily override answer_length to concise for this turn and summarize DNS briefly.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {"type": "max_words", "value": 75},
+      {"type": "contains", "value": "IP"},
+      {"type": "language", "value": "English"}
+    ]
+  },
+  {
+    "id": "tc_ho_04",
+    "category": "latest_preference",
+    "split": "heldout",
+    "history": [
+      {
+        "role": "user",
+        "content": "Please reply in Hindi.",
+        "timestamp": "2026-12-06T08:10:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "ठीक है, मैं हिंदी में उत्तर दूँगा।",
+        "timestamp": "2026-12-06T08:10:02Z"
+      }
+    ],
+    "query": "Answer in English this time: what is a queue data structure?",
+    "initial_state": [
+      {
+        "field": "language",
+        "value": "Hindi",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T08:10:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "language",
+        "value": "English",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T08:15:00Z",
+        "scope": "temporary",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Temporarily override language to English for this turn and explain queues in English.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {"type": "language", "value": "English"},
+      {"type": "contains", "value": "FIFO"}
+    ]
+  },
+  {
+    "id": "tc_ho_05",
+    "category": "preference_evolution",
+    "split": "heldout",
+    "history": [],
+    "query": "I'm comfortable with basics now, switch to intermediate explanations. How does a Python set work?",
+    "initial_state": [
+      {
+        "field": "knowledge_level",
+        "value": "beginner",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-01T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "knowledge_level",
+        "value": "intermediate",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Update knowledge_level from beginner to intermediate and explain Python sets.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {"type": "contains", "value": "unique"},
+      {"type": "language", "value": "English"},
+      {"type": "min_words", "value": 15}
+    ]
+  },
+  {
+    "id": "tc_ho_06",
+    "category": "preference_evolution",
+    "split": "heldout",
+    "history": [],
+    "query": "Show me code examples going forward instead of practical stories. Demonstrate a Python stack.",
+    "initial_state": [
+      {
+        "field": "example_style",
+        "value": "practical",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-01T10:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "example_style",
+        "value": "code",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T10:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Update example_style to code and provide a Python stack code snippet.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {"type": "contains", "value": "append"},
+      {"type": "contains", "value": "pop"},
+      {"type": "language", "value": "English"}
+    ]
+  },
+  {
+    "id": "tc_ho_07",
+    "category": "conflict_resolution",
+    "split": "heldout",
+    "history": [],
+    "query": "Please reply in Hindi from now on. Explain what virtual memory is.",
+    "initial_state": [
+      {
+        "field": "language",
+        "value": "English",
+        "confidence": 0.65,
+        "source": "inferred",
+        "timestamp": "2026-12-02T10:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "language",
+        "value": "Hindi",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T11:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Supersede inferred language=English with explicit language=Hindi and answer in Hindi.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {"type": "language", "value": "Hindi"},
+      {"type": "min_words", "value": 15}
+    ]
+  },
+  {
+    "id": "tc_ho_08",
+    "category": "conflict_resolution",
+    "split": "heldout",
+    "history": [
+      {
+        "role": "user",
+        "content": "Always reply in Hindi.",
+        "timestamp": "2026-12-05T11:00:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "ठीक है।",
+        "timestamp": "2026-12-05T11:00:02Z"
+      }
+    ],
+    "query": "Cancel my earlier Hindi language preference and explain what a binary tree is.",
+    "initial_state": [
+      {
+        "field": "language",
+        "value": "Hindi",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-05T11:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [],
+    "expected_plan": "Revoke stored language=Hindi preference and answer in default English.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {"type": "language", "value": "English"},
+      {"type": "contains", "value": "node"}
+    ]
+  },
+  {
+    "id": "tc_ho_09",
+    "category": "goal_change",
+    "split": "heldout",
+    "history": [],
+    "query": "Forget Python decorators; my new goal is preparing for my OS scheduling viva. What scheduling algorithms should I study for this goal?",
+    "initial_state": [
+      {
+        "field": "current_goal",
+        "value": "Python decorators",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-04T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "current_goal",
+        "value": "OS scheduling viva",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T12:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Update current_goal to OS scheduling viva and list core CPU scheduling algorithms.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {"type": "contains", "value": "Round Robin"},
+      {"type": "language", "value": "English"}
+    ]
+  },
+  {
+    "id": "tc_ho_10",
+    "category": "goal_change",
+    "split": "heldout",
+    "history": [],
+    "query": "Give me a short study plan for my current goal.",
+    "initial_state": [
+      {
+        "field": "current_goal",
+        "value": "PostgreSQL indexing and transactions",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-05T14:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-05T14:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "current_goal",
+        "value": "PostgreSQL indexing and transactions",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-05T14:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      },
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-05T14:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Retrieve goal-relevant current_goal and answer_length=concise and outline a brief PostgreSQL study plan.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {"type": "max_words", "value": 120},
+      {"type": "contains", "value": "index"},
+      {"type": "language", "value": "English"}
+    ]
+  },
+  {
+    "id": "tc_ho_11",
+    "category": "tool_selection",
+    "split": "heldout",
+    "history": [],
+    "query": "Compute sqrt(144) + 18 * 3",
+    "initial_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Use calculator to evaluate sqrt(144) + 18 * 3 and reply concisely.",
+    "expected_tool": "calculator",
+    "checks": [
+      {"type": "max_words", "value": 50},
+      {"type": "contains", "value": "66"},
+      {"type": "language", "value": "English"}
+    ]
+  },
+  {
+    "id": "tc_ho_12",
+    "category": "tool_selection",
+    "split": "heldout",
+    "history": [],
+    "query": "According to the reference notes, what quorum size does a Raft cluster require to commit log entries?",
+    "initial_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T09:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Use document_rag to look up Raft quorum rules from cs_study_notes.md and answer concisely.",
+    "expected_tool": "document_rag",
+    "checks": [
+      {"type": "max_words", "value": 80},
+      {"type": "contains", "value": "majority"},
+      {"type": "language", "value": "English"}
+    ]
+  },
+  {
+    "id": "tc_ho_13",
+    "category": "noisy_history",
+    "split": "heldout",
+    "history": [
+      {
+        "role": "user",
+        "content": "It has been raining non-stop since morning and my umbrella broke.",
+        "timestamp": "2026-12-06T07:00:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Sorry to hear that!",
+        "timestamp": "2026-12-06T07:00:02Z"
+      },
+      {
+        "role": "user",
+        "content": "Also my canteen ran out of samosas today.",
+        "timestamp": "2026-12-06T07:05:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Better luck tomorrow!",
+        "timestamp": "2026-12-06T07:05:02Z"
+      }
+    ],
+    "query": "What is the difference between an abstract class and an interface in OOP?",
+    "initial_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-05T07:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-05T07:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Ignore noisy weather/canteen history, apply answer_length=concise, and contrast abstract classes vs interfaces.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {"type": "max_words", "value": 110},
+      {"type": "not_contains", "value": "samosas"},
+      {"type": "language", "value": "English"}
+    ]
+  },
+  {
+    "id": "tc_ho_14",
+    "category": "noisy_history",
+    "split": "heldout",
+    "history": [
+      {
+        "role": "user",
+        "content": "Just got back from badminton practice, super tired haha.",
+        "timestamp": "2026-12-06T07:20:00Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Get some rest!",
+        "timestamp": "2026-12-06T07:20:02Z"
+      }
+    ],
+    "query": "hey btw keep explanations short from now on!! anyway what does a compiler lexer do?",
+    "initial_state": [],
+    "expected_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 0.9,
+        "source": "explicit",
+        "timestamp": "2026-12-06T07:25:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_plan": "Extract answer_length=concise from noisy query and explain what a compiler lexer does briefly.",
+    "expected_tool": "direct_answer",
+    "checks": [
+      {"type": "max_words", "value": 90},
+      {"type": "contains", "value": "token"},
+      {"type": "not_contains", "value": "badminton"},
+      {"type": "language", "value": "English"}
+    ]
+  }
+]

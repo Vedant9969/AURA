@@ -206,5 +206,59 @@ Raw CSV path: `eval/results/baselines_dev_20261206_235414.csv`
 - `S3` uses lexical TF-IDF retrieval rather than dense embeddings, so queries with zero lexical overlap with memory text return no RAG hits (`0.0000` on `tc_001`).
 - `CheckType.language` uses a Unicode script heuristic (Devanagari vs Latin/ASCII numeric) rather than full NLP language detection.
 
+## C7 — Pilot Experiments and Evaluation
+
+Run date: 2026-12-07
+
+### Dataset & Runner Changes
+- **Pilot dataset (29 total `TestCase`s)**: Kept [tc_001](file:///d:/MAIN_AURA/data/testcases/example_case.json) unchanged (`dev`) and added [pilot_dev.json](file:///d:/MAIN_AURA/data/testcases/pilot_dev.json) (`tc_dev_01`–`tc_dev_14`, `dev`, `dataset_sha256=e8e09a659ae8a7b6`) and [pilot_heldout.json](file:///d:/MAIN_AURA/data/testcases/pilot_heldout.json) (`tc_ho_01`–`tc_ho_14`, `heldout`, `dataset_sha256=d8da9839154f0edf`), balanced at 2 new cases per `TestCaseCategory` per split.
+- **Grounded RAG docs**: Added `data/docs/aura_architecture.md` and `data/docs/cs_study_notes.md` for `document_rag` tool cases (verified zero false routing on unrelated `direct_answer` queries).
+- **Generation stability guard**: Added `num_predict=384` to `GENERATION_OPTIONS` (`backend/aura/config.py`) and `timeout=60.0` to `OllamaClient` (`backend/aura/llm/ollama_client.py`) to prevent `temperature=0` runaway repetition loops on `1.5B`.
+- **Reproducible reporting (`eval/eval_baselines.py`)**: Exports overall (`baselines_*.csv`), per-category (`baselines_by_category_*.csv`), and per-case (`baselines_cases_*.csv`) CSVs with `run_timestamp`, `git_commit`, `dataset_sha256`, `temperature=0`, `seed=42`, `num_ctx=4096`, and `warmup_enabled=True`.
+
+### Verification Results
+- `python eval/validate_data.py`: `PASS: validated 65 record(s) with unique ids.` (36 `ExtractionExample` + 29 `TestCase`).
+- `python -m pytest backend/tests -m "not integration" -q -rs`: `102 passed, 5 deselected in 23.67s`.
+- `python -m pytest backend/tests -q -rs`: `107 passed in 60.01s` (0 failed, 0 skipped).
+- Development `aura` DB check: `aura_dev_rows=0` (untouched; all `S5` evaluation runs used `aura_test`).
+
+### Pilot Evaluation Results (`dev`: 15 cases, `heldout`: 14 cases)
+> **Dataset caveat**: 29 cases is a pilot study for directional comparison and failure analysis, **not** statistically significant proof. `heldout` was frozen prior to running and never used for tuning.
+
+**Dev Split** (`eval/results/baselines_dev_20261207_010555.csv`, `baselines_by_category_dev_20261207_010555.csv`, `baselines_cases_dev_20261207_010555.csv`):
+
+| Model | System | Checks | All-Pass | Mem Rel | Tool Acc | In Tok (Ext / Gen) | Out Tok | E2E Lat (s) | Gen Lat (s) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| qwen2.5:1.5b | S1 | 41/50 (82.0%) | 53.3% | 0.0000 | N/A | 77.4 | 228.2 | 2.689 | 2.689 |
+| qwen2.5:1.5b | S2 | 40/50 (80.0%) | 46.7% | 0.0000 | N/A | 91.5 | 202.3 | 2.389 | 2.389 |
+| qwen2.5:1.5b | S3 | 36/50 (72.0%) | 26.7% | 0.0357 | N/A | 87.0 | 196.1 | 2.312 | 2.312 |
+| qwen2.5:1.5b | S4 | 45/50 (90.0%) | 66.7% | 0.4762 | N/A | 110.1 | 176.7 | 2.094 | 2.094 |
+| qwen2.5:1.5b | S5 | 48/50 (96.0%) | 86.7% | 0.9405 | 100.0% | 904.9 (648.3 / 256.5) | 214.3 | 3.002 | 2.106 |
+| qwen2.5:3b | S1 | 43/50 (86.0%) | 60.0% | 0.0000 | N/A | 77.4 | 206.1 | 4.199 | 4.199 |
+| qwen2.5:3b | S2 | 45/50 (90.0%) | 73.3% | 0.0000 | N/A | 91.5 | 183.1 | 3.722 | 3.722 |
+| qwen2.5:3b | S3 | 44/50 (88.0%) | 66.7% | 0.0357 | N/A | 87.0 | 183.4 | 3.740 | 3.740 |
+| qwen2.5:3b | S4 | 45/50 (90.0%) | 73.3% | 0.4762 | N/A | 110.1 | 140.3 | 2.861 | 2.861 |
+| qwen2.5:3b | S5 | 48/50 (96.0%) | 86.7% | 0.8690 | 100.0% | 1207.2 (963.5 / 243.7) | 209.5 | 4.853 | 3.001 |
+
+**Heldout Split** (`eval/results/baselines_heldout_20261207_011355.csv`, `baselines_by_category_heldout_20261207_011355.csv`, `baselines_cases_heldout_20261207_011355.csv`):
+
+| Model | System | Checks | All-Pass | Mem Rel | Tool Acc | In Tok (Ext / Gen) | Out Tok | E2E Lat (s) | Gen Lat (s) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| qwen2.5:1.5b | S1 | 34/39 (87.2%) | 71.4% | 0.0000 | N/A | 76.2 | 208.5 | 2.485 | 2.485 |
+| qwen2.5:1.5b | S2 | 31/39 (79.5%) | 57.1% | 0.0000 | N/A | 90.9 | 223.5 | 2.626 | 2.626 |
+| qwen2.5:1.5b | S3 | 34/39 (87.2%) | 64.3% | 0.0385 | N/A | 84.6 | 191.4 | 2.248 | 2.248 |
+| qwen2.5:1.5b | S4 | 33/39 (84.6%) | 57.1% | 0.4615 | N/A | 109.4 | 128.7 | 1.523 | 1.523 |
+| qwen2.5:1.5b | S5 | 34/39 (87.2%) | 71.4% | 0.9231 | 100.0% | 1008.4 (756.1 / 252.2) | 234.9 | 3.181 | 2.338 |
+| qwen2.5:3b | S1 | 32/39 (82.0%) | 57.1% | 0.0000 | N/A | 76.2 | 195.7 | 4.012 | 4.012 |
+| qwen2.5:3b | S2 | 31/39 (79.5%) | 57.1% | 0.0000 | N/A | 90.9 | 242.0 | 4.911 | 4.911 |
+| qwen2.5:3b | S3 | 33/39 (84.6%) | 64.3% | 0.0385 | N/A | 84.6 | 164.3 | 3.351 | 3.351 |
+| qwen2.5:3b | S4 | 36/39 (92.3%) | 85.7% | 0.4615 | N/A | 109.4 | 110.5 | 2.275 | 2.275 |
+| qwen2.5:3b | S5 | 33/39 (84.6%) | 78.6% | 0.8462 | 100.0% | 1004.9 (758.2 / 246.7) | 232.1 | 5.278 | 3.934 |
+
+### Observations & Limitations
+- **Memory & tool accuracy**: On both `dev` and `heldout`, `S5` achieved `100.0%` tool selection accuracy and `0.8462`–`0.9405` memory relevance (vs `0.0357`–`0.0385` for lexical `S3` RAG and `0.4615`–`0.4762` for static `S4`).
+- **Heldout check pass rate**: On `heldout`, `S5` (`87.2%` on `1.5b`, `84.6%` on `3b`) trailed `S4` on `3b` (`92.3%`) in raw surface check pass rate due to `S5` verbosity (`232.1` avg output tokens vs `S4`'s `110.5`) and small-model extraction/instruction adherence errors—showing the real cost/accuracy trade-off rather than uniform superiority.
+- **Token overhead**: `S5` uses ~9–11× more input tokens per turn than `S1`–`S4` due to the structured extraction pass (`~648`–`963` extraction input tokens).
+
 ## Notes
 

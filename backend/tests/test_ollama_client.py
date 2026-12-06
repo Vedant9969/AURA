@@ -32,7 +32,12 @@ def test_chat_returns_content_metrics_and_shared_options() -> None:
     assert result.output_tokens == 6
     assert result.model == "qwen2.5:1.5b"
     assert result.tokens_per_second >= 0
-    assert sdk_client.chat.call_args.kwargs["options"] == {"temperature": 0, "seed": 42, "num_ctx": 4096}
+    assert sdk_client.chat.call_args.kwargs["options"] == {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "num_predict": 384,
+    }
 
 
 def test_chat_structured_rejects_invalid_json() -> None:
