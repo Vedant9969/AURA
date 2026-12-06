@@ -113,5 +113,50 @@ Run date: 2026-12-06
 - **Same-tier confidence tie-breaking**: When `source`, `priority`, and `timestamp` are all equal and values differ, recency wins (`newer_same_tier_wins`) rather than comparing `confidence`; confidence-based tie-breaking can be added if needed.
 - **Unscoped `revoke` when both scopes exist**: Revoking a field with `scope=None` deactivates all active items for that field; callers wanting to revert only a temporary override should pass `scope=Scope.temporary`.
 
+## C5 — Core Agent Pipeline
+
+Run date: 2026-12-06
+
+### Pipeline Architecture & LangGraph Nodes
+Implemented a 9-node modular `langgraph` (`>=1.2,<2.0`) `StateGraph` (`backend/aura/agent/pipeline.py`) exposed via `AURASystem.answer(user_id, message)` (`backend/aura/agent/system.py`):
+1. `input_processing`: validates `user_id`, `message`, and optional conversation `history`, initializing `AgentGraphState`.
+2. `state_extraction`: loads active state via `ConflictResolver` and invokes Module 3 `StateExtractor.extract`.
+3. `state_update`: applies extracted `StateOperation`s through Module 5 `ConflictResolver` and Module 4 `StateManager`, tracking any turn-local `override_once` item IDs.
+4. `memory_retrieval` (`backend/aura/agent/memory.py`): deterministic relevance filtering over effective state (`language`, `answer_length`, `urgency` always included when active; `knowledge_level`/`example_style` for explanations or non-numeric queries; `current_goal` only when query tokens or goal cues match).
+5. `planner` (`backend/aura/agent/planner.py`): deterministic `DeterministicPlanner` producing `PlanDecision` (`user_intent`, `requires_memory`, `requires_tool`, `selected_tool`, `response_style`, `rationale`).
+6. `tool_selection`: deterministic `select_tool` validation/routing to `calculator`, `document_rag`, or `direct_answer`.
+7. `tool_execution` (`backend/aura/tools/executor.py`): runs `ToolExecutor`, returning structured `ToolResult` on success/failure and rejecting unsupported tools.
+8. `response_generation`: prompts local Qwen2.5 via `OllamaClient.chat` (`backend/aura/prompts/responder.txt`, `config.py` `GENERATION_OPTIONS`) with safe preference summaries, plan, and tool output; enforces non-empty response and cleans up turn-local `override_once` items afterward.
+9. `execution_logging`: emits structured `ExecutionLog` (redacting DB credentials/secrets).
+
+### State Transitions & Tools
+- State flow: `START -> input_processing -> state_extraction -> state_update -> memory_retrieval -> planner -> tool_selection -> tool_execution -> response_generation -> execution_logging -> END`.
+- **Calculator** (`backend/aura/tools/calculator.py`): AST-based safe evaluator supporting arithmetic ops, `% of`, and math functions (`sqrt`, `abs`, `round`, `pow`, etc.), blocking unsafe constructs and division by zero.
+- **Document RAG** (`backend/aura/tools/document_rag.py`): local chunked TF-IDF/lexical retriever over `data/docs/` (handles empty `data/docs/` gracefully without errors).
+- **Direct Answer**: bypasses external tool execution when no calculation or document lookup is required.
+
+### Ollama & Database Integration
+- Reuses `OllamaClient` (`qwen2.5:1.5b` / `qwen2.5:3b`) for extraction and response generation with `config.py` options.
+- Reuses PostgreSQL `Database`, `StateManager`, and `ConflictResolver` (`aura` for runtime/CLI; isolated `aura_test` for tests).
+
+### Terminal Demo
+Run from `D:\MAIN_AURA`:
+```powershell
+$env:PYTHONPATH = "backend"
+python -m aura.cli --user-id demo_user
+```
+Supports multi-turn input with persistent `user_id`, prints response + `[memory]`, `[planner]`, `[tool]`, and `[latency]` debug metadata, and exits on `/exit` or `quit`.
+
+### Verification Results
+- `python -m pytest backend/tests/test_pipeline.py -v -rs`: `15 passed in 33.66s` (mocked-LLM unit + `aura_test` integration tests plus real local Ollama + PostgreSQL e2e runs on `qwen2.5:1.5b` and `qwen2.5:3b`).
+- `python -m pytest backend/tests -m "not integration" -q -rs`: `92 passed, 4 deselected in 21.59s`.
+- `python -m pytest backend/tests -q -rs`: `96 passed in 48.59s` (0 failed, 0 skipped).
+- `python eval/validate_data.py`: `PASS: validated 37 record(s) with unique ids.`
+
+### Known Limitations
+- `data/docs/` currently contains `.gitkeep` only (no corpus files indexed yet; `document_rag` returns an empty-corpus note until `.md`/`.txt` files are added).
+- Planner and tool selector are deterministic rule-based components; multi-step chained tool calls and Module 7 comparison configurations (`S1`–`S5`) are deferred to later modules.
+- No FastAPI endpoints or React UI yet.
+
 ## Notes
 
