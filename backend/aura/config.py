@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     dev_model: str = "qwen2.5:1.5b"
     main_model: str = "qwen2.5:3b"
     database_url: str = "postgresql://user:password@localhost:5432/aura"
+    test_database_url: str | None = None
 
 
 settings = Settings()

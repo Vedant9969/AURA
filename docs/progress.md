@@ -50,5 +50,37 @@ Data validation (`python eval/validate_data.py`): `PASS: validated 37 record(s) 
 
 Tests (`python -m pytest backend/tests -q -rs`): `60 passed in 11.75s` (0 failed, 0 skipped).
 
+## C3 — State Manager + PostgreSQL
+
+Run date: 2026-12-06
+
+### Architecture
+- **Database layer** (`backend/aura/db/database.py`, `backend/aura/db/schema.sql`): `Database` connection/transaction manager using `psycopg[binary]` (3.3.5), `ensure_database_exists`, `init_db`, and credential redaction (`redact_database_url`).
+- **Repository layer** (`backend/aura/db/repository.py`): `StateRepository` with typed `StoredStateItem` and `StateHistoryEntry` models, transactional `SELECT ... FOR UPDATE` updates, and immutable `JSONB` snapshots on every create/update/deactivation.
+- **Service layer** (`backend/aura/services/state_manager.py`): `StateManager` validating inputs against Module 2 `StateItem` schemas without conflict resolution.
+
+### Database Schema (`aura` and `aura_test`)
+- `state_items`: `id` (BIGSERIAL PK), `user_id`, `field`, `value`, `confidence` (`0.0`–`1.0`), `source` (`explicit|inferred|feedback`), `timestamp` (`TIMESTAMPTZ`), `scope` (`long_term|temporary`), `priority`, `active`, `created_at`, `updated_at`; indexed on `(user_id, active)` and `(user_id, field, scope)`.
+- `state_history`: `id` (BIGSERIAL PK), `state_item_id` (FK -> `state_items(id)` `ON DELETE CASCADE`), `user_id`, `version`, `action` (`created|updated|deactivated`), `previous_state` (`JSONB`), `new_state` (`JSONB`), `changed_at` (`TIMESTAMPTZ`); unique constraint `uq_state_history_item_version (state_item_id, version)`; indexed on `(user_id, changed_at DESC)`.
+
+### Repository and Service Methods
+- `StateRepository`: `create_item`, `get_items`, `get_item`, `update_item`, `deactivate_item`, `get_history`.
+- `StateManager`: `add_state`, `get_state`, `get_state_item`, `update_state`, `deactivate_state`, `get_history`.
+
+### PostgreSQL & Environment Configuration
+- PostgreSQL 17.11 (`postgresql-x64-17` on `localhost:5432`), `psycopg[binary]` added to `requirements.txt`.
+- Reads `DATABASE_URL` and `TEST_DATABASE_URL` from environment variables / `.env` (`.env` is gitignored; credentials are redacted in logs and error messages).
+- Development DB (`aura`) and isolated test DB (`aura_test`) created and initialized idempotently without dropping `aura`.
+
+### Verification Results
+- `python -m pytest backend/tests/test_state_manager.py -v -rs`: `8 passed in 5.05s` (real PostgreSQL `aura_test` tests covering connection, initialization, CRUD, scopes, confidence/priority, history preservation, invalid data, connection error redaction, and transaction rollback).
+- `python -m pytest backend/tests -m "not integration" -q -rs`: `66 passed, 2 deselected in 5.84s`.
+- `python -m pytest backend/tests -q -rs`: `68 passed in 16.43s` (0 failed, 0 skipped).
+- `python eval/validate_data.py`: `PASS: validated 37 record(s) with unique ids.`
+
+### Remaining Limitations
+- Module 5 conflict resolution (superseding conflicting active preferences, temporary override expiry, and revocation rules) is intentionally not implemented yet.
+- Connection pooling, FastAPI endpoints, and LangGraph orchestration remain deferred to later modules.
+
 ## Notes
 

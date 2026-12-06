@@ -1,4 +1,5 @@
 ollama
+psycopg[binary]
 pydantic
 pydantic-settings
 pytest
