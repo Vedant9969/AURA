@@ -18,9 +18,13 @@ CREATE TABLE IF NOT EXISTS state_items (
     scope TEXT NOT NULL CHECK (scope IN ('long_term', 'temporary')),
     priority INTEGER NOT NULL,
     active BOOLEAN NOT NULL DEFAULT TRUE,
+    expires_at TIMESTAMPTZ,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+ALTER TABLE state_items
+    ADD COLUMN IF NOT EXISTS expires_at TIMESTAMPTZ;
 
 CREATE INDEX IF NOT EXISTS idx_state_items_user_active
     ON state_items (user_id, active);

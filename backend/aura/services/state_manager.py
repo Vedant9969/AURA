@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+from datetime import datetime
 from typing import Any
 
 from aura.db.database import Database
@@ -32,11 +33,13 @@ class StateManager:
         self,
         user_id: str,
         item: StateItem | Mapping[str, Any],
+        *,
+        expires_at: datetime | None = None,
     ) -> StoredStateItem:
         """Validate and persist a new state item for user_id."""
         clean_user = _validate_user_id(user_id)
         validated_item = _validate_state_item(item)
-        return self._repo.create_item(clean_user, validated_item)
+        return self._repo.create_item(clean_user, validated_item, expires_at=expires_at)
 
     def get_state(
         self,
@@ -73,11 +76,17 @@ class StateManager:
         item: StateItem | Mapping[str, Any],
         *,
         user_id: str | None = None,
+        expires_at: datetime | None = None,
     ) -> StoredStateItem:
         """Validate and update an existing state item while preserving history."""
         clean_user = _validate_user_id(user_id) if user_id is not None else None
         validated_item = _validate_state_item(item)
-        return self._repo.update_item(item_id, validated_item, user_id=clean_user)
+        return self._repo.update_item(
+            item_id,
+            validated_item,
+            user_id=clean_user,
+            expires_at=expires_at,
+        )
 
     def deactivate_state(
         self,

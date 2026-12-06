@@ -37,6 +37,7 @@ class StoredStateItem(BaseModel):
     scope: Scope
     priority: int
     active: bool
+    expires_at: datetime | None = None
     created_at: datetime
     updated_at: datetime
 
@@ -71,7 +72,7 @@ class StateHistoryEntry(BaseModel):
 
 _STATE_ITEM_COLUMNS = (
     "id, user_id, field, value, confidence, source, timestamp, "
-    "scope, priority, active, created_at, updated_at"
+    "scope, priority, active, expires_at, created_at, updated_at"
 )
 _HISTORY_COLUMNS = (
     "id, state_item_id, user_id, version, action, previous_state, new_state, changed_at"
@@ -90,6 +91,7 @@ def _row_to_stored_item(row: Mapping[str, Any]) -> StoredStateItem:
         scope=Scope(row["scope"]),
         priority=int(row["priority"]),
         active=bool(row["active"]),
+        expires_at=row.get("expires_at"),
         created_at=row["created_at"],
         updated_at=row["updated_at"],
     )
@@ -131,6 +133,7 @@ class StateRepository:
         user_id: str,
         item: StateItem,
         *,
+        expires_at: datetime | None = None,
         conn: psycopg.Connection[dict[str, object]] | None = None,
     ) -> StoredStateItem:
         """Insert a new state item and record its initial history snapshot."""
@@ -140,9 +143,9 @@ class StateRepository:
                     f"""
                     INSERT INTO state_items (
                         user_id, field, value, confidence, source,
-                        timestamp, scope, priority, active
+                        timestamp, scope, priority, active, expires_at
                     )
-                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                     RETURNING {_STATE_ITEM_COLUMNS}
                     """,
                     (
@@ -155,6 +158,7 @@ class StateRepository:
                         item.scope.value,
                         item.priority,
                         item.active,
+                        expires_at,
                     ),
                 )
                 created_row = cur.fetchone()
@@ -229,6 +233,7 @@ class StateRepository:
         item: StateItem,
         *,
         user_id: str | None = None,
+        expires_at: datetime | None = None,
         conn: psycopg.Connection[dict[str, object]] | None = None,
     ) -> StoredStateItem:
         """Update a state item and preserve its previous snapshot in state_history."""
@@ -248,6 +253,7 @@ class StateRepository:
                         scope = %s,
                         priority = %s,
                         active = %s,
+                        expires_at = %s,
                         updated_at = NOW()
                     WHERE id = %s
                     RETURNING {_STATE_ITEM_COLUMNS}
@@ -261,6 +267,7 @@ class StateRepository:
                         item.scope.value,
                         item.priority,
                         item.active,
+                        expires_at,
                         item_id,
                     ),
                 )

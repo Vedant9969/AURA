@@ -82,5 +82,36 @@ Run date: 2026-12-06
 - Module 5 conflict resolution (superseding conflicting active preferences, temporary override expiry, and revocation rules) is intentionally not implemented yet.
 - Connection pooling, FastAPI endpoints, and LangGraph orchestration remain deferred to later modules.
 
+## C4 — Conflict Resolver
+
+Run date: 2026-12-06
+
+### Implementation
+- **Conflict resolver service** (`backend/aura/services/conflict_resolver.py`): `ConflictResolver`, `ResolutionOutcome` (`accept_new`, `update_existing`, `keep_existing`, `temporary_override`, `revoke_existing`), and `ResolutionResult` (`outcome`, `field`, `decision`, `explanation`, `active_item`, `previous_item`, `expired_items`, `affected_items`).
+- **Expiration support** (`backend/aura/db/schema.sql`, `backend/aura/db/repository.py`, `backend/aura/services/state_manager.py`): Added nullable `expires_at TIMESTAMPTZ` column on `state_items` (idempotent `ADD COLUMN IF NOT EXISTS`) and optional `expires_at` parameter on `StateRepository` / `StateManager` without altering Module 2 `StateItem`.
+
+### Deterministic Resolution Rules
+1. **Repeated value**: Same value in active same-scope state -> `keep_existing` (`same_value_repeated`).
+2. **Stale timestamp**: Incoming `timestamp < existing.timestamp` -> `keep_existing` (`older_timestamp_rejected`).
+3. **Source authority**: `inferred` cannot overwrite active `explicit`/`feedback` (`inferred_cannot_override_explicit`); `explicit`/`feedback` supersedes active `inferred` (`explicit_supersedes_inferred`).
+4. **Priority & recency (same source tier)**: Lower incoming `priority` -> `keep_existing` (`lower_priority_rejected`); equal/higher `priority` -> `update_existing` (`higher_priority_wins` / `newer_same_tier_wins`), preserving prior snapshot in `state_history`.
+5. **Temporary overrides & expiration**: Temporary preferences create/update in `temporary` scope (`temporary_override`) while leaving `long_term` items `active=True`. `expire_temporary_states` (invoked automatically during resolution and `get_effective_state`) deactivates items with `expires_at <= at_time` via `StateManager.deactivate_state`, restoring the preserved `long_term` state.
+6. **Revocation**: `revoke_state` (or `OperationType.revoke`) deactivates matching active items (recording `deactivated` in `state_history`); revoking a `temporary` override restores the preserved `long_term` item.
+
+### Example Conflict Scenarios
+- **Temporary override + expiry**: Active `long_term` `answer_length="concise"` + temporary `answer_length="detailed"` (`expires_at=t+30m`) -> `temporary_override`; at `t+15m` effective state is `detailed`; at `t+31m` temporary item is deactivated in `state_history` and `concise` becomes effective again.
+- **Explicit vs inferred**: Active `inferred` `knowledge_level="beginner"` (`priority=5`) + `explicit` `knowledge_level="advanced"` (`priority=1`) -> `update_existing` (`explicit_supersedes_inferred`). Reverse direction (`inferred` arriving after `explicit`) -> `keep_existing`.
+- **Priority / timestamp guard**: Active `example_style="code"` (`priority=10`) + incoming `"theoretical"` (`priority=2`) -> `keep_existing`; older `timestamp` arriving after newer `timestamp` -> `keep_existing`.
+
+### Verification Results
+- `python -m pytest backend/tests/test_conflict_resolver.py -v -rs`: `13 passed in 8.02s` (real PostgreSQL `aura_test` covering all 13 scenarios).
+- `python -m pytest backend/tests -q -rs`: `81 passed in 24.18s` (0 failed, 0 skipped).
+- `python eval/validate_data.py`: `PASS: validated 37 record(s) with unique ids.`
+
+### Remaining Limitations & Unresolved Policy Decisions
+- **Extractor `override_once` duration**: Module 3 emits `override_once` (`scope="temporary"`) without a timestamp expiry; single-turn expiry after response delivery requires turn lifecycle tracking in Module 6 (LangGraph pipeline).
+- **Same-tier confidence tie-breaking**: When `source`, `priority`, and `timestamp` are all equal and values differ, recency wins (`newer_same_tier_wins`) rather than comparing `confidence`; confidence-based tie-breaking can be added if needed.
+- **Unscoped `revoke` when both scopes exist**: Revoking a field with `scope=None` deactivates all active items for that field; callers wanting to revert only a temporary override should pass `scope=Scope.temporary`.
+
 ## Notes
 
