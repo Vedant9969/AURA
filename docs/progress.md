@@ -158,5 +158,53 @@ Supports multi-turn input with persistent `user_id`, prints response + `[memory]
 - Planner and tool selector are deterministic rule-based components; multi-step chained tool calls and Module 7 comparison configurations (`S1`–`S5`) are deferred to later modules.
 - No FastAPI endpoints or React UI yet.
 
+## C6 — Baseline Systems (S1–S5)
+
+Run date: 2026-12-06
+
+### Architecture Implemented
+- **Shared baseline contract** (`backend/aura/baselines/base.py`, `backend/aura/prompts/baseline.txt`): `SystemId` (`S1`–`S5`), `BaselineSystem`, and `BaselineResult` recording `response`, `retrieved_memory`, `selected_tool`, actual `input_tokens`/`output_tokens`, `latency_seconds`, `model_used`, and `metadata` (including `generation_latency_seconds` and, for `S5`, `extraction_latency_seconds`).
+- **Five isolated configurations** (`backend/aura/baselines/systems.py`, factory `create_baseline_system`):
+  - `S1NoMemorySystem`: current query only; ignores `history` and `initial_state`.
+  - `S2ChatHistorySystem`: current query + conversation `history`; ignores `initial_state`.
+  - `S3RagMemorySystem`: lexical TF-IDF retrieval over an isolated per-user store seeded from `initial_state` and `history` user turns; no structured state extraction, conflict resolution, or tools.
+  - `S4StaticProfileSystem`: always uses the fixed `static_profile` supplied at initialization when non-empty (falling back to `initial_state` only when no static profile was configured); no dynamic updates or tools.
+  - `S5AuraSystem`: wraps C0–C5 `AURASystem` and requires explicit `aura_system`, `database`, or `use_test_db=True` so it cannot accidentally touch the development `aura` database.
+- **Token & latency observability** (`backend/aura/agent/state.py`, `backend/aura/agent/pipeline.py`): added backwards-compatible `input_tokens`, `output_tokens`, `extraction_input_tokens`, `extraction_output_tokens`, `generation_input_tokens`, `generation_output_tokens`, `extraction_latency_seconds`, and `generation_latency_seconds` to `ExecutionLog` using actual Ollama measurements only.
+- **Controlled evaluation methodology** (`eval/eval_baselines.py`):
+  - Evaluates `--split dev|heldout|all` (default `dev`), isolating `S5` to `aura_test` with per-case cleanup.
+  - Performs one untimed warm-up request (`"Reply with ok."`) per model via `warmup_model()` before timing `S1`–`S5`; warm-up tokens and latency are excluded from all totals.
+  - Records `run_timestamp`, `split`, `model`, `system`, `temperature`, `seed`, and `num_ctx` in every CSV row.
+  - `CheckType.language` uses a lightweight Unicode script heuristic (Devanagari for `Hindi`; Latin or ASCII numeric-only responses such as `"372"` without Devanagari for `English`), not full NLP language detection.
+  - `score_memory_relevance` for `S3` requires both expected `field` and `value` tokens in the same retrieved snippet to prevent false positives on generic words; `tool_match_rate` is `N/A` for `S1`–`S4` (no tool execution).
+
+### Test Commands & Results
+- `python -m pytest backend/tests -m "not integration" -q -rs`: `101 passed, 5 deselected in 23.89s`.
+- `python -m pytest backend/tests -q -rs`: `106 passed in 54.14s` (0 failed, 0 skipped).
+- `python eval/validate_data.py`: `PASS: validated 37 record(s) with unique ids.`
+
+### Illustrative Baseline Run (`python eval/eval_baselines.py --split dev`)
+> **Dataset caveat**: Only **1** `dev` `TestCase` (`tc_001`) currently exists in `data/testcases/` (`heldout` has 0 cases). These numbers verify end-to-end execution and are **not** statistically meaningful.
+
+Raw CSV path: `eval/results/baselines_dev_20261206_235414.csv`
+
+| Model | System | Checks | Mem Rel | Tool Acc | In Tok (Ext / Gen) | Out Tok (Ext / Gen) | E2E Lat (s) | Gen Lat (s) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| qwen2.5:1.5b | S1 | 5/5 (100.0%) | 0.0000 | N/A | 77.0 | 16.0 | 0.226 | 0.226 |
+| qwen2.5:1.5b | S2 | 5/5 (100.0%) | 0.0000 | N/A | 110.0 | 16.0 | 0.211 | 0.211 |
+| qwen2.5:1.5b | S3 | 4/5 (80.0%) | 0.0000 | N/A | 77.0 | 85.0 | 1.025 | 1.025 |
+| qwen2.5:1.5b | S4 | 4/5 (80.0%) | 0.6667 | N/A | 124.0 | 85.0 | 1.016 | 1.016 |
+| qwen2.5:1.5b | S5 | 5/5 (100.0%) | 0.6667 | 100.0% | 930.0 (663.0 / 267.0) | 48.0 (32.0 / 16.0) | 1.298 | 0.264 |
+| qwen2.5:3b | S1 | 4/5 (80.0%) | 0.0000 | N/A | 77.0 | 98.0 | 2.019 | 2.019 |
+| qwen2.5:3b | S2 | 5/5 (100.0%) | 0.0000 | N/A | 110.0 | 16.0 | 0.360 | 0.360 |
+| qwen2.5:3b | S3 | 5/5 (100.0%) | 0.0000 | N/A | 77.0 | 66.0 | 1.392 | 1.393 |
+| qwen2.5:3b | S4 | 5/5 (100.0%) | 0.6667 | N/A | 124.0 | 16.0 | 0.361 | 0.361 |
+| qwen2.5:3b | S5 | 5/5 (100.0%) | 0.6667 | 100.0% | 930.0 (663.0 / 267.0) | 30.0 (26.0 / 4.0) | 1.281 | 0.209 |
+
+### Limitations
+- Only 1 `TestCase` exists under `data/testcases/` (`example_case.json`); full comparative claims await the multi-case `dev` and `heldout` TestCase sets.
+- `S3` uses lexical TF-IDF retrieval rather than dense embeddings, so queries with zero lexical overlap with memory text return no RAG hits (`0.0000` on `tc_001`).
+- `CheckType.language` uses a Unicode script heuristic (Devanagari vs Latin/ASCII numeric) rather than full NLP language detection.
+
 ## Notes
 

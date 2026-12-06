@@ -226,6 +226,11 @@ def build_aura_graph(
             return {
                 "response_text": content,
                 "model_used": chat_result.model,
+                "generation_tokens": {
+                    "input_tokens": chat_result.input_tokens,
+                    "output_tokens": chat_result.output_tokens,
+                },
+                "generation_latency_seconds": chat_result.latency_seconds,
             }
         finally:
             for item_id in ephemeral_ids:
@@ -252,6 +257,15 @@ def build_aura_graph(
             for res in (state.get("resolution_results") or [])
         ]
 
+        ext_meta = state.get("extraction_meta") or {}
+        gen_meta = state.get("generation_tokens") or {}
+        ext_in = int(ext_meta.get("input_tokens", 0) or 0)
+        ext_out = int(ext_meta.get("output_tokens", 0) or 0)
+        ext_lat = float(ext_meta.get("latency_seconds", 0.0) or 0.0)
+        gen_in = int(gen_meta.get("input_tokens", 0) or 0)
+        gen_out = int(gen_meta.get("output_tokens", 0) or 0)
+        gen_lat = float(state.get("generation_latency_seconds", 0.0) or 0.0)
+
         log_entry = ExecutionLog(
             user_id=state["user_id"],
             message=state["message"],
@@ -263,6 +277,14 @@ def build_aura_graph(
             tool_status=tool_status,
             model_used=state.get("model_used", selected_model),
             response=state["response_text"],
+            input_tokens=ext_in + gen_in,
+            output_tokens=ext_out + gen_out,
+            extraction_input_tokens=ext_in,
+            extraction_output_tokens=ext_out,
+            generation_input_tokens=gen_in,
+            generation_output_tokens=gen_out,
+            extraction_latency_seconds=round(ext_lat, 4),
+            generation_latency_seconds=round(gen_lat, 4),
             latency_seconds=latency,
             errors=list(state.get("errors") or []),
         )

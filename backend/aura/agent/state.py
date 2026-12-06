@@ -61,6 +61,14 @@ class ExecutionLog(BaseModel):
     tool_status: str = "not_run"
     model_used: str = ""
     response: str = ""
+    input_tokens: int = 0
+    output_tokens: int = 0
+    extraction_input_tokens: int = 0
+    extraction_output_tokens: int = 0
+    generation_input_tokens: int = 0
+    generation_output_tokens: int = 0
+    extraction_latency_seconds: float = 0.0
+    generation_latency_seconds: float = 0.0
     latency_seconds: float = 0.0
     errors: list[str] = Field(default_factory=list)
 
@@ -97,5 +105,7 @@ class AgentGraphState(TypedDict, total=False):
     tool_result: ToolResult
     response_text: str
     model_used: str
+    generation_tokens: dict[str, int]
+    generation_latency_seconds: float
     errors: list[str]
     execution_log: ExecutionLog
