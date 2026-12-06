@@ -2,6 +2,7 @@
 
 from .base import BaselineResult, BaselineSystem, SystemId
 from .systems import (
+    ABLATION_CONFIGS,
     S1NoMemorySystem,
     S2ChatHistorySystem,
     S3RagMemorySystem,
@@ -11,6 +12,7 @@ from .systems import (
 )
 
 __all__ = [
+    "ABLATION_CONFIGS",
     "BaselineResult",
     "BaselineSystem",
     "S1NoMemorySystem",

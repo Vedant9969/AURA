@@ -244,3 +244,28 @@ class TestCase(BaseModel):
     expected_plan: str = Field(min_length=1)
     expected_tool: ToolName
     checks: list[ResponseCheck] = Field(default_factory=list)
+
+
+class SequentialTurn(BaseModel):
+    """Single user turn inside a multi-turn sequential evaluation scenario."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    turn_index: int = Field(ge=1)
+    user_message: str = Field(min_length=1)
+    expected_active_state: list[StateItem] = Field(default_factory=list)
+    expected_removed_fields: list[StateField] = Field(default_factory=list)
+    expected_tool: ToolName
+    checks: list[ResponseCheck] = Field(default_factory=list)
+
+
+class SequentialScenario(BaseModel):
+    """Consecutive multi-turn evaluation scenario testing state accumulation and overrides."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str = Field(min_length=1)
+    title: str = Field(min_length=1)
+    category: TestCaseCategory
+    initial_state: list[StateItem] = Field(default_factory=list)
+    turns: list[SequentialTurn] = Field(min_length=1)

@@ -12,6 +12,18 @@ from aura.services.conflict_resolver import ResolutionResult
 from aura.tools.executor import ToolResult
 
 
+class AuraAblationConfig(BaseModel):
+    """Explicit feature switches for controlled A1-A5 ablation evaluations."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    use_prior_state: bool = True
+    use_conflict_resolution: bool = True
+    use_extraction: bool = True
+    use_selective_retrieval: bool = True
+    use_tools: bool = True
+
+
 class ConversationMessage(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -98,6 +110,7 @@ class AgentGraphState(TypedDict, total=False):
     extraction_meta: dict[str, Any]
     resolution_results: list[ResolutionResult]
     ephemeral_override_ids: list[int]
+    turn_state_ids: list[int]
     retrieved_items: list[StoredStateItem]
     retrieved_memory: list[MemoryReference]
     plan: PlanDecision

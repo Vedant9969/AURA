@@ -337,11 +337,20 @@ def test_repo_data_files_validate_cleanly() -> None:
         "noisy": 4,
     }
     assert counts["TestCase"] == {
-        "conflict_resolution": 4,
-        "goal_change": 4,
-        "latest_preference": 4,
-        "noisy_history": 4,
-        "preference_evolution": 4,
-        "profile_recall": 4,
-        "tool_selection": 5,
+        "conflict_resolution": 24,
+        "goal_change": 24,
+        "latest_preference": 24,
+        "noisy_history": 24,
+        "preference_evolution": 24,
+        "profile_recall": 24,
+        "tool_selection": 25,
+    }
+    assert counts["SequentialScenario"] == {
+        "conflict_resolution": 3,
+        "goal_change": 2,
+        "latest_preference": 1,
+        "noisy_history": 1,
+        "preference_evolution": 2,
+        "profile_recall": 1,
+        "tool_selection": 2,
     }

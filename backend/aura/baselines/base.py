@@ -18,6 +18,11 @@ class SystemId(str, Enum):
     S3 = "S3"
     S4 = "S4"
     S5 = "S5"
+    A1 = "A1"
+    A2 = "A2"
+    A3 = "A3"
+    A4 = "A4"
+    A5 = "A5"
 
 
 class BaselineResult(BaseModel):

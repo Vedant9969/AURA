@@ -8,7 +8,7 @@ from time import perf_counter
 
 from aura.agent.planner import DeterministicPlanner
 from aura.agent.pipeline import AuraPipelineError, build_aura_graph
-from aura.agent.state import AgentResponse
+from aura.agent.state import AgentResponse, AuraAblationConfig
 from aura.config import settings
 from aura.db.database import Database, DatabaseError
 from aura.db.repository import StateRepository
@@ -36,8 +36,10 @@ class AURASystem:
         documents: Mapping[str, str] | None = None,
         rag_tool: DocumentRAGTool | None = None,
         tool_executor: ToolExecutor | None = None,
+        ablation: AuraAblationConfig | None = None,
     ) -> None:
         self._model = model or settings.dev_model
+        self._ablation = ablation or AuraAblationConfig()
         self._ollama = ollama_client or OllamaClient()
 
         if state_manager is not None:
@@ -60,7 +62,12 @@ class AURASystem:
             tool_executor=self._tool_executor,
             ollama_client=self._ollama,
             model=self._model,
+            ablation=self._ablation,
         )
+
+    @property
+    def ablation(self) -> AuraAblationConfig:
+        return self._ablation
 
     @property
     def model(self) -> str:

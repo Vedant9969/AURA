@@ -7,7 +7,8 @@ from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
-from aura.agent.state import MemoryReference
+from aura.agent.memory import get_unresolved_fifo_state
+from aura.agent.state import AuraAblationConfig, MemoryReference
 from aura.agent.system import AURASystem
 from aura.baselines.base import BaselineResult, BaselineSystem, SystemId
 from aura.config import settings
@@ -348,9 +349,7 @@ class S4StaticProfileSystem:
 
 
 class S5AuraSystem:
-    """S5: Full AURA C0-C5 architecture (LangGraph + StateExtractor + ConflictResolver + Tools)."""
-
-    system_id = SystemId.S5
+    """S5: Full AURA C0-C5 architecture (plus controlled A1-A5 ablations)."""
 
     def __init__(
         self,
@@ -362,7 +361,11 @@ class S5AuraSystem:
         use_test_db: bool = False,
         docs_dir: Path | None = None,
         documents: Mapping[str, str] | None = None,
+        ablation: AuraAblationConfig | None = None,
+        system_id: SystemId = SystemId.S5,
     ) -> None:
+        self.system_id = system_id
+        self._ablation = ablation or (aura_system.ablation if aura_system is not None else AuraAblationConfig())
         self._model = model or settings.dev_model
         if aura_system is not None:
             self._aura = aura_system
@@ -385,6 +388,7 @@ class S5AuraSystem:
                 model=self._model,
                 docs_dir=docs_dir,
                 documents=documents,
+                ablation=self._ablation,
             )
 
     @property
@@ -408,6 +412,26 @@ class S5AuraSystem:
 
         agent_res = self._aura.answer(clean_user, clean_msg, history=history)
         log = agent_res.execution_log
+
+        if not self._ablation.use_conflict_resolution:
+            effective_map = get_unresolved_fifo_state(self._state_manager, clean_user)
+        elif not self._ablation.use_prior_state:
+            # A1 disables prior-state recall; expose only items touched during this turn alongside persisted DB rows.
+            recalled_fields = {ref.field for ref in agent_res.retrieved_memory}
+            has_new_ops = any(op.operation.value != "none" for op in log.extracted_operations)
+            if has_new_ops:
+                full_eff = self._aura._conflict_resolver.get_effective_state(clean_user)
+                turn_fields = {op.field for op in log.extracted_operations if op.field is not None} | recalled_fields
+                effective_map = {k: v for k, v in full_eff.items() if k in turn_fields}
+            else:
+                effective_map = {}
+        else:
+            effective_map = self._aura._conflict_resolver.get_effective_state(clean_user)
+
+        effective_state_snapshot = [
+            {"field": item.field.value, "value": item.value, "scope": item.scope.value}
+            for item in effective_map.values()
+        ]
         return BaselineResult(
             system_id=self.system_id,
             user_id=clean_user,
@@ -430,8 +454,18 @@ class S5AuraSystem:
                 "extracted_operations": [op.model_dump(mode="json") for op in log.extracted_operations],
                 "tool_status": log.tool_status,
                 "plan_intent": agent_res.plan.user_intent,
+                "effective_state": effective_state_snapshot,
             },
         )
+
+
+ABLATION_CONFIGS: dict[SystemId, AuraAblationConfig] = {
+    SystemId.A1: AuraAblationConfig(use_prior_state=False),
+    SystemId.A2: AuraAblationConfig(use_conflict_resolution=False),
+    SystemId.A3: AuraAblationConfig(use_extraction=False),
+    SystemId.A4: AuraAblationConfig(use_selective_retrieval=False),
+    SystemId.A5: AuraAblationConfig(use_tools=False),
+}
 
 
 def create_baseline_system(
@@ -445,7 +479,7 @@ def create_baseline_system(
     docs_dir: Path | None = None,
     documents: Mapping[str, str] | None = None,
 ) -> BaselineSystem:
-    """Factory returning an isolated S1-S5 configuration."""
+    """Factory returning an isolated S1-S5 or ablation A1-A5 configuration."""
     resolved = SystemId(system_id)
     if resolved == SystemId.S1:
         return S1NoMemorySystem(ollama_client=ollama_client, model=model)
@@ -459,7 +493,7 @@ def create_baseline_system(
             ollama_client=ollama_client,
             model=model,
         )
-    if resolved == SystemId.S5:
+    if resolved == SystemId.S5 or resolved in ABLATION_CONFIGS:
         return S5AuraSystem(
             database=database,
             ollama_client=ollama_client,
@@ -467,5 +501,7 @@ def create_baseline_system(
             use_test_db=use_test_db,
             docs_dir=docs_dir,
             documents=documents,
+            ablation=ABLATION_CONFIGS.get(resolved),
+            system_id=resolved,
         )
     raise ValueError(f"Unsupported system id: {system_id}")

@@ -9,16 +9,18 @@ from pathlib import Path
 from time import perf_counter
 from typing import Any
 
+from datetime import datetime, timezone
+
 from langgraph.graph import END, START, StateGraph
 
-from aura.agent.memory import retrieve_relevant_memory
+from aura.agent.memory import get_unresolved_fifo_state, retrieve_relevant_memory
 from aura.agent.planner import DeterministicPlanner, select_tool
-from aura.agent.state import AgentGraphState, ExecutionLog
+from aura.agent.state import AgentGraphState, AuraAblationConfig, ExecutionLog
 from aura.config import settings
 from aura.db.database import DatabaseError
 from aura.extractor import StateExtractor
 from aura.llm.ollama_client import OllamaClient, OllamaClientError
-from aura.schemas import OperationType, ToolName
+from aura.schemas import OperationType, Scope, StateItem, StateOperation, StateSource, ToolName
 from aura.services.conflict_resolver import ConflictResolver, ResolutionOutcome
 from aura.services.state_manager import StateManager
 from aura.tools.executor import ToolExecutionError, ToolExecutor, ToolResult
@@ -41,8 +43,10 @@ def build_aura_graph(
     ollama_client: OllamaClient,
     model: str | None = None,
     responder_prompt_path: Path | None = None,
+    ablation: AuraAblationConfig | None = None,
 ) -> Any:
     """Compile the 9-node AURA LangGraph workflow."""
+    ablation_cfg = ablation or AuraAblationConfig()
     selected_model = model or settings.dev_model
     prompt_file = responder_prompt_path or DEFAULT_RESPONDER_PROMPT_PATH
     system_prompt = prompt_file.read_text(encoding="utf-8").strip()
@@ -70,19 +74,38 @@ def build_aura_graph(
             "started_at": state.get("started_at") or perf_counter(),
             "errors": list(state.get("errors") or []),
             "ephemeral_override_ids": [],
+            "turn_state_ids": [],
         }
 
     def state_extraction(state: AgentGraphState) -> dict[str, Any]:
         user_id = state["user_id"]
         message = state["message"]
-        try:
-            effective = conflict_resolver.get_effective_state(user_id)
-        except DatabaseError:
-            raise
-        except Exception as exc:
-            raise AuraPipelineError(f"Failed to load prior state for extraction: {exc}") from exc
+        if not ablation_cfg.use_extraction:
+            return {
+                "extracted_operations": [StateOperation(operation=OperationType.none)],
+                "extraction_meta": {
+                    "used_fallback": False,
+                    "retries": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "latency_seconds": 0.0,
+                },
+            }
 
-        prior_items = [stored.to_state_item() for stored in effective.values()]
+        prior_items = []
+        if ablation_cfg.use_prior_state:
+            try:
+                effective = (
+                    conflict_resolver.get_effective_state(user_id)
+                    if ablation_cfg.use_conflict_resolution
+                    else get_unresolved_fifo_state(state_manager, user_id)
+                )
+            except DatabaseError:
+                raise
+            except Exception as exc:
+                raise AuraPipelineError(f"Failed to load prior state for extraction: {exc}") from exc
+            prior_items = [stored.to_state_item() for stored in effective.values()]
+
         try:
             result = extractor.extract(message, prior_state=prior_items)
         except OllamaClientError:
@@ -106,11 +129,37 @@ def build_aura_graph(
         operations = state.get("extracted_operations") or []
         results = []
         ephemeral_ids: list[int] = []
+        turn_ids: list[int] = []
 
         try:
+            if not ablation_cfg.use_conflict_resolution:
+                for op in operations:
+                    if op.operation in (OperationType.set, OperationType.override_once) and op.field and op.value:
+                        stored = state_manager.add_state(
+                            user_id,
+                            StateItem(
+                                field=op.field,
+                                value=op.value,
+                                confidence=0.9,
+                                source=StateSource.explicit,
+                                timestamp=datetime.now(timezone.utc),
+                                scope=op.scope or Scope.long_term,
+                                priority=1,
+                                active=True,
+                            ),
+                        )
+                        turn_ids.append(stored.id)
+                return {
+                    "resolution_results": [],
+                    "ephemeral_override_ids": [],
+                    "turn_state_ids": turn_ids,
+                }
+
             for op in operations:
                 res = conflict_resolver.resolve_operation(user_id, op)
                 results.append(res)
+                if res.active_item is not None and op.operation != OperationType.none:
+                    turn_ids.append(res.active_item.id)
                 if (
                     op.operation == OperationType.override_once
                     and res.active_item is not None
@@ -130,13 +179,31 @@ def build_aura_graph(
         return {
             "resolution_results": results,
             "ephemeral_override_ids": ephemeral_ids,
+            "turn_state_ids": turn_ids,
         }
 
     def memory_retrieval(state: AgentGraphState) -> dict[str, Any]:
         user_id = state["user_id"]
         message = state["message"]
+        turn_ids = set(state.get("turn_state_ids") or [])
         try:
-            items, refs = retrieve_relevant_memory(conflict_resolver, user_id, message)
+            effective_override = (
+                conflict_resolver.get_effective_state(user_id)
+                if ablation_cfg.use_conflict_resolution
+                else get_unresolved_fifo_state(state_manager, user_id)
+            )
+            if not ablation_cfg.use_prior_state:
+                effective_override = {
+                    field: item for field, item in effective_override.items() if item.id in turn_ids
+                }
+
+            items, refs = retrieve_relevant_memory(
+                conflict_resolver,
+                user_id,
+                message,
+                effective_override=effective_override,
+                selective=ablation_cfg.use_selective_retrieval,
+            )
         except DatabaseError:
             raise
         except Exception as exc:
@@ -152,6 +219,14 @@ def build_aura_graph(
         items = state.get("retrieved_items") or []
         ops = state.get("extracted_operations") or []
         decision = planner.plan(message, items, ops)
+        if not ablation_cfg.use_tools and decision.requires_tool:
+            decision = decision.model_copy(
+                update={
+                    "requires_tool": False,
+                    "selected_tool": ToolName.direct_answer,
+                    "rationale": "Tools disabled by ablation (A5); routing directly to LLM.",
+                }
+            )
         return {"plan": decision}
 
     def tool_selection(state: AgentGraphState) -> dict[str, Any]:
