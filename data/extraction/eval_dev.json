@@ -1,0 +1,415 @@
+[
+  {
+    "id": "d01",
+    "category": "long_term",
+    "message": "From now on, give me concise answers.",
+    "prior_state": [],
+    "expected_operations": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "scope": "long_term",
+        "operation": "set"
+      }
+    ]
+  },
+  {
+    "id": "d02",
+    "category": "long_term",
+    "message": "I'm a beginner in machine learning, so please keep explanations simple.",
+    "prior_state": [],
+    "expected_operations": [
+      {
+        "field": "knowledge_level",
+        "value": "beginner",
+        "scope": "long_term",
+        "operation": "set"
+      }
+    ]
+  },
+  {
+    "id": "d03",
+    "category": "long_term",
+    "message": "Always show me code examples when you explain something.",
+    "prior_state": [],
+    "expected_operations": [
+      {
+        "field": "example_style",
+        "value": "code",
+        "scope": "long_term",
+        "operation": "set"
+      }
+    ]
+  },
+  {
+    "id": "d04",
+    "category": "long_term",
+    "message": "Please reply in Hindi from now on.",
+    "prior_state": [],
+    "expected_operations": [
+      {
+        "field": "language",
+        "value": "Hindi",
+        "scope": "long_term",
+        "operation": "set"
+      }
+    ]
+  },
+  {
+    "id": "d05",
+    "category": "long_term",
+    "message": "I'm an advanced user and I prefer detailed answers going forward.",
+    "prior_state": [],
+    "expected_operations": [
+      {
+        "field": "knowledge_level",
+        "value": "advanced",
+        "scope": "long_term",
+        "operation": "set"
+      },
+      {
+        "field": "answer_length",
+        "value": "detailed",
+        "scope": "long_term",
+        "operation": "set"
+      }
+    ]
+  },
+  {
+    "id": "d06",
+    "category": "temporary",
+    "message": "Explain recursion in detail this time.",
+    "prior_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T00:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_operations": [
+      {
+        "field": "answer_length",
+        "value": "detailed",
+        "scope": "temporary",
+        "operation": "override_once"
+      }
+    ]
+  },
+  {
+    "id": "d07",
+    "category": "temporary",
+    "message": "Just for this question, answer in Hindi.",
+    "prior_state": [
+      {
+        "field": "language",
+        "value": "English",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T00:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_operations": [
+      {
+        "field": "language",
+        "value": "Hindi",
+        "scope": "temporary",
+        "operation": "override_once"
+      }
+    ]
+  },
+  {
+    "id": "d08",
+    "category": "temporary",
+    "message": "Can you give me a quick short answer for this one?",
+    "prior_state": [
+      {
+        "field": "answer_length",
+        "value": "detailed",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T00:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_operations": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "scope": "temporary",
+        "operation": "override_once"
+      }
+    ]
+  },
+  {
+    "id": "d09",
+    "category": "temporary",
+    "message": "Explain it like I'm five, just this once.",
+    "prior_state": [
+      {
+        "field": "knowledge_level",
+        "value": "advanced",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T00:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_operations": [
+      {
+        "field": "knowledge_level",
+        "value": "beginner",
+        "scope": "temporary",
+        "operation": "override_once"
+      }
+    ]
+  },
+  {
+    "id": "d10",
+    "category": "conflict",
+    "message": "Actually, I've changed my mind, keep answers detailed from now on.",
+    "prior_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T00:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_operations": [
+      {
+        "field": "answer_length",
+        "value": "detailed",
+        "scope": "long_term",
+        "operation": "set"
+      }
+    ]
+  },
+  {
+    "id": "d11",
+    "category": "conflict",
+    "message": "Stop giving me code examples, I prefer practical real-world examples now.",
+    "prior_state": [
+      {
+        "field": "example_style",
+        "value": "code",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T00:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_operations": [
+      {
+        "field": "example_style",
+        "value": "practical",
+        "scope": "long_term",
+        "operation": "set"
+      }
+    ]
+  },
+  {
+    "id": "d12",
+    "category": "conflict",
+    "message": "I'm no longer a beginner, treat me as intermediate.",
+    "prior_state": [
+      {
+        "field": "knowledge_level",
+        "value": "beginner",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T00:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_operations": [
+      {
+        "field": "knowledge_level",
+        "value": "intermediate",
+        "scope": "long_term",
+        "operation": "set"
+      }
+    ]
+  },
+  {
+    "id": "d13",
+    "category": "goal_change",
+    "message": "I need to finish my DSA revision by tomorrow, it's urgent.",
+    "prior_state": [],
+    "expected_operations": [
+      {
+        "field": "current_goal",
+        "value": "DSA revision",
+        "scope": "long_term",
+        "operation": "set"
+      },
+      {
+        "field": "urgency",
+        "value": "high",
+        "scope": "temporary",
+        "operation": "set"
+      }
+    ]
+  },
+  {
+    "id": "d14",
+    "category": "goal_change",
+    "message": "I'm done with Python basics, now I want to learn Flask.",
+    "prior_state": [
+      {
+        "field": "current_goal",
+        "value": "learning Python basics",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T00:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_operations": [
+      {
+        "field": "current_goal",
+        "value": "learning Flask",
+        "scope": "long_term",
+        "operation": "set"
+      }
+    ]
+  },
+  {
+    "id": "d15",
+    "category": "none",
+    "message": "What is the capital of France?",
+    "prior_state": [],
+    "expected_operations": [
+      {
+        "field": null,
+        "value": null,
+        "scope": null,
+        "operation": "none"
+      }
+    ]
+  },
+  {
+    "id": "d16",
+    "category": "none",
+    "message": "Thanks, that was helpful!",
+    "prior_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T00:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_operations": [
+      {
+        "field": null,
+        "value": null,
+        "scope": null,
+        "operation": "none"
+      }
+    ]
+  },
+  {
+    "id": "d17",
+    "category": "none",
+    "message": "Can you explain how binary search works?",
+    "prior_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T00:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_operations": [
+      {
+        "field": null,
+        "value": null,
+        "scope": null,
+        "operation": "none"
+      }
+    ]
+  },
+  {
+    "id": "d18",
+    "category": "noisy",
+    "message": "lol my cat just knocked over my coffee, anyway what's 15% of 240?",
+    "prior_state": [],
+    "expected_operations": [
+      {
+        "field": null,
+        "value": null,
+        "scope": null,
+        "operation": "none"
+      }
+    ]
+  },
+  {
+    "id": "d19",
+    "category": "noisy",
+    "message": "I had a long day at college. Btw the weather in Pune is terrible today.",
+    "prior_state": [],
+    "expected_operations": [
+      {
+        "field": null,
+        "value": null,
+        "scope": null,
+        "operation": "none"
+      }
+    ]
+  },
+  {
+    "id": "d20",
+    "category": "conflict",
+    "message": "Ignore my earlier request about short answers.",
+    "prior_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T00:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_operations": [
+      {
+        "field": "answer_length",
+        "value": null,
+        "scope": null,
+        "operation": "revoke"
+      }
+    ]
+  }
+]

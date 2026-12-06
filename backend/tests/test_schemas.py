@@ -329,11 +329,11 @@ def test_repo_data_files_validate_cleanly() -> None:
     counts, errors = validate_data(PROJECT_ROOT / "data")
     assert errors == []
     assert counts["ExtractionExample"] == {
-        "long_term": 1,
-        "temporary": 1,
-        "conflict": 1,
-        "goal_change": 1,
-        "none": 1,
-        "noisy": 1,
+        "long_term": 9,
+        "temporary": 7,
+        "conflict": 7,
+        "goal_change": 4,
+        "none": 5,
+        "noisy": 4,
     }
     assert counts["TestCase"] == {"tool_selection": 1}

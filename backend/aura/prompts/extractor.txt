@@ -1,0 +1,33 @@
+Extract user preference, goal, or urgency operations from message given prior_state.
+Return ONLY JSON: {"operations": [...]}.
+
+Fields & allowed values:
+- answer_length: "concise" | "detailed"
+- knowledge_level: "beginner" | "intermediate" | "advanced"
+- example_style: "practical" | "theoretical" | "code"
+- language: "English" | "Hindi"
+- urgency: "low" | "medium" | "high"
+- current_goal: short free-text topic/task to learn or finish (never an answer style or length)
+
+Operations:
+- "set": persistent preference or goal update ("from now on", "always", "going forward", "now", or new current_goal/urgency). Use scope="long_term" (except urgency uses scope="temporary").
+- "override_once": one-turn change ("this time", "for this question", "just once", "for this one"). Must use scope="temporary".
+- "revoke": cancel an earlier preference. Must set value=null and scope=null.
+- "none": no preference, goal, or urgency (questions, thanks, small talk). Return ONE item: {"field": null, "value": null, "scope": null, "operation": "none"}.
+
+Examples:
+1) prior_state: []
+message: "I'm working on my compiler lab today, it's urgent, and give me short replies going forward."
+output: {"operations": [{"field": "current_goal", "value": "compiler lab", "scope": "long_term", "operation": "set"}, {"field": "urgency", "value": "high", "scope": "temporary", "operation": "set"}, {"field": "answer_length", "value": "concise", "scope": "long_term", "operation": "set"}]}
+
+2) prior_state: [{"field": "answer_length", "value": "concise", "scope": "long_term"}]
+message: "Explain in depth for this question only."
+output: {"operations": [{"field": "answer_length", "value": "detailed", "scope": "temporary", "operation": "override_once"}]}
+
+3) prior_state: [{"field": "language", "value": "Hindi", "scope": "long_term"}]
+message: "Forget my earlier Hindi preference."
+output: {"operations": [{"field": "language", "value": null, "scope": null, "operation": "revoke"}]}
+
+4) prior_state: [{"field": "answer_length", "value": "concise", "scope": "long_term"}]
+message: "How does TCP three-way handshake work?"
+output: {"operations": [{"field": null, "value": null, "scope": null, "operation": "none"}]}

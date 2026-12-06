@@ -1,0 +1,208 @@
+[
+  {
+    "id": "h01",
+    "category": "long_term",
+    "message": "Keep your answers brief from now on please.",
+    "prior_state": [],
+    "expected_operations": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "scope": "long_term",
+        "operation": "set"
+      }
+    ]
+  },
+  {
+    "id": "h02",
+    "category": "long_term",
+    "message": "I'm comfortable with the basics, give me intermediate level explanations.",
+    "prior_state": [],
+    "expected_operations": [
+      {
+        "field": "knowledge_level",
+        "value": "intermediate",
+        "scope": "long_term",
+        "operation": "set"
+      }
+    ]
+  },
+  {
+    "id": "h03",
+    "category": "temporary",
+    "message": "Walk me through this step by step, in detail, for this one.",
+    "prior_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T00:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_operations": [
+      {
+        "field": "answer_length",
+        "value": "detailed",
+        "scope": "temporary",
+        "operation": "override_once"
+      }
+    ]
+  },
+  {
+    "id": "h04",
+    "category": "temporary",
+    "message": "Answer in English this time.",
+    "prior_state": [
+      {
+        "field": "language",
+        "value": "Hindi",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T00:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_operations": [
+      {
+        "field": "language",
+        "value": "English",
+        "scope": "temporary",
+        "operation": "override_once"
+      }
+    ]
+  },
+  {
+    "id": "h05",
+    "category": "conflict",
+    "message": "Earlier I said short answers, but I now want thorough explanations always.",
+    "prior_state": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T00:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_operations": [
+      {
+        "field": "answer_length",
+        "value": "detailed",
+        "scope": "long_term",
+        "operation": "set"
+      }
+    ]
+  },
+  {
+    "id": "h06",
+    "category": "conflict",
+    "message": "Please go back to giving me theoretical explanations instead of code.",
+    "prior_state": [
+      {
+        "field": "example_style",
+        "value": "code",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T00:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_operations": [
+      {
+        "field": "example_style",
+        "value": "theoretical",
+        "scope": "long_term",
+        "operation": "set"
+      }
+    ]
+  },
+  {
+    "id": "h07",
+    "category": "goal_change",
+    "message": "I'm switching from DSA to preparing for my ML viva on Friday.",
+    "prior_state": [
+      {
+        "field": "current_goal",
+        "value": "DSA revision",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T00:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_operations": [
+      {
+        "field": "current_goal",
+        "value": "preparing for ML viva",
+        "scope": "long_term",
+        "operation": "set"
+      }
+    ]
+  },
+  {
+    "id": "h08",
+    "category": "none",
+    "message": "Write a Python function that reverses a string.",
+    "prior_state": [],
+    "expected_operations": [
+      {
+        "field": null,
+        "value": null,
+        "scope": null,
+        "operation": "none"
+      }
+    ]
+  },
+  {
+    "id": "h09",
+    "category": "noisy",
+    "message": "My friend recommended a new cafe near campus, we should go. Anyway, what is the derivative of x^2?",
+    "prior_state": [],
+    "expected_operations": [
+      {
+        "field": null,
+        "value": null,
+        "scope": null,
+        "operation": "none"
+      }
+    ]
+  },
+  {
+    "id": "h10",
+    "category": "long_term",
+    "message": "That answer was too long, please keep it concise from now on.",
+    "prior_state": [
+      {
+        "field": "answer_length",
+        "value": "detailed",
+        "confidence": 1.0,
+        "source": "explicit",
+        "timestamp": "2026-12-06T00:00:00Z",
+        "scope": "long_term",
+        "priority": 1,
+        "active": true
+      }
+    ],
+    "expected_operations": [
+      {
+        "field": "answer_length",
+        "value": "concise",
+        "scope": "long_term",
+        "operation": "set"
+      }
+    ]
+  }
+]
